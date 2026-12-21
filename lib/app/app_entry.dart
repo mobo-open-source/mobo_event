@@ -57,13 +57,14 @@ class _AppEntryState extends State<AppEntry> {
 
       if (sessionValid) {
         try {
-          final client = await OdooSessionManager.getClientEnsured();
-
-          final sessionInfo = await client.callRPC(
+          // Through the session check: a session the server ended while the
+          // app was closed signs out to the server screen with the reason.
+          final sessionInfo = await OdooSessionManager.safeCallRPC(
             '/web/session/get_session_info',
             'call',
             {},
           );
+          final client = await OdooSessionManager.getClientEnsured();
 
           // First thing once the session proves valid, ahead of the module
           // and access checks, and read from the answer just received rather

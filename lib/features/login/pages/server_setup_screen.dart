@@ -113,9 +113,11 @@ class _ServerSetupScreenState extends State<ServerSetupScreen>
 
   /// Handle database field animation when databases are fetched
   void _handleDatabaseFetch(LoginProvider provider) {
-    if (provider.urlCheck && provider.dropdownItems.isNotEmpty) {
+    if (!provider.databaseSettled &&
+        provider.urlCheck &&
+        provider.dropdownItems.isNotEmpty) {
       _databaseFadeController.forward();
-    } else if (!provider.urlCheck || provider.dropdownItems.isEmpty) {
+    } else {
       _databaseFadeController.reverse();
     }
   }
@@ -129,9 +131,10 @@ class _ServerSetupScreenState extends State<ServerSetupScreen>
         context,
         CredentialsScreen(
           url: provider.getFullUrl(),
-          database: provider.database!,
+          database: provider.serverPicksDatabase ? '' : provider.database!,
           isAddingAccount: widget.isAddingAccount,
           fromServerSetup: true,
+          serverPicksDatabase: provider.serverPicksDatabase,
         ),
       ),
     );
@@ -142,8 +145,8 @@ class _ServerSetupScreenState extends State<ServerSetupScreen>
   /// Check if user can proceed to credentials
   bool _canProceedToCredentials(LoginProvider provider) {
     return provider.urlController.text.trim().isNotEmpty &&
-        provider.database != null &&
-        provider.database!.isNotEmpty &&
+        (provider.serverPicksDatabase ||
+            (provider.database != null && provider.database!.isNotEmpty)) &&
         !provider.isLoadingDatabases &&
         provider.urlCheck;
   }

@@ -239,7 +239,7 @@ class SwitchAccountWidget extends StatelessWidget {
       // password login makes Odoo re-issue its 2FA challenge even for an
       // account that already passed it, and the cookie avoids asking for the
       // code again. It falls back to a full login (and, if needed, the code
-      // screen) when there is no saved cookie or the server has dropped it.
+      // screen) only for a record saved without a cookie.
       AppSessionData? newSession;
       final restored = sessionService.buildSessionFromStoredAccount(
         account,
@@ -257,9 +257,12 @@ class SwitchAccountWidget extends StatelessWidget {
           }
           newSession = restored;
         } else {
-          // Put the previous account back before the login below runs any
-          // RPCs, so they are never scoped to a session that is gone.
+          // The server ended this account's session (Odoo's Preferences →
+          // Devices → Log out, a password change, a new `db_name`). It is not
+          // replaced by a quiet password login, since the user may have ended
+          // it on purpose: the account has to be signed in to again.
           await rollback();
+          return (outcome: _SwitchOutcome.needsSignIn, message: null);
         }
       }
 
@@ -570,9 +573,7 @@ class _AccountTileState extends State<_AccountTile> {
                       ),
                       const SizedBox(height: 2),
                       Text(
-                        host == null || host.isEmpty
-                            ? database
-                            : '$database',
+                        host == null || host.isEmpty ? database : '$database',
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(

@@ -10,6 +10,7 @@ import 'package:mobo_event/features/registration/model/event_registration.dart'
     hide RegistrationAnswer;
 import 'package:path_provider/path_provider.dart';
 
+import '../../../core/network/device_user_agent.dart';
 import '../../../core/services/odoo_session_manager.dart';
 import '../../../core/utils/odoo_compat.dart';
 import '../../event/model/fetch_model.dart';
@@ -424,7 +425,13 @@ class RegistrationServices {
       for (int attempt = 1; attempt <= maxRetry; attempt++) {
         try {
           response = await http
-              .get(Uri.parse(url), headers: {'Cookie': 'session_id=$sessionId'})
+              .get(
+                Uri.parse(url),
+                headers: {
+                  'Cookie': 'session_id=$sessionId',
+                  'User-Agent': DeviceUserAgent.value,
+                },
+              )
               .timeout(timeout);
 
           if (response.statusCode == 200 && _isPdf(response.bodyBytes)) {

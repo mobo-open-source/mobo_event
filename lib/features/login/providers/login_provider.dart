@@ -5,7 +5,9 @@ import 'package:flutter/material.dart';
 import 'package:odoo_rpc/odoo_rpc.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../services/odoo_server_database.dart';
 import '../../../core/exceptions/app_exceptions.dart';
+import '../../../core/network/odoo_http_client.dart';
 import '../../../core/services/database_service.dart';
 import '../../../core/services/event_access_gate.dart';
 import '../../../core/services/event_module_gate.dart';
@@ -48,6 +50,17 @@ class LoginProvider with ChangeNotifier {
   bool isLoading = false;
   bool isLoadingDatabases = false;
   List<String> dropdownItems = [];
+
+  /// The server hides its database list (`list_db = False`) but picks its own
+  /// database (`db_name` / `dbfilter`): there is nothing to choose, and
+  /// [login] learns the name through [signInOnServerDatabase].
+  bool serverPicksDatabase = false;
+
+  /// The server hides its database list and the database is settled without
+  /// the user: its own ([serverPicksDatabase]) or the one last signed into on
+  /// it. The server screen shows no database UI then.
+  bool databaseSettled = false;
+
   OdooClient? client;
   final DatabaseService _databaseService = DatabaseService();
   bool obscurePassword = true;
@@ -364,6 +377,8 @@ class LoginProvider with ChangeNotifier {
     passwordController.clear();
     database = null;
     dropdownItems.clear();
+    serverPicksDatabase = false;
+    databaseSettled = false;
     urlCheck = false;
     errorMessage = null;
     isLoading = false;
@@ -396,6 +411,8 @@ class LoginProvider with ChangeNotifier {
 
     // Do not nullify the current database here; keep it until new list arrives
     dropdownItems.clear();
+    serverPicksDatabase = false;
+    databaseSettled = false;
     _safeNotifyListeners();
 
     try {
@@ -404,9 +421,31 @@ class LoginProvider with ChangeNotifier {
       // Bounds the whole request, not just the connect: a server that
       // accepts the connection and then never answers would otherwise leave
       // the dropdown spinning forever.
-      final dbList = await _databaseService
-          .fetchDatabaseList(baseUrl)
-          .timeout(const Duration(seconds: 15));
+      final List<String> dbList;
+      try {
+        dbList = await _databaseService
+            .fetchDatabaseList(baseUrl)
+            .timeout(const Duration(seconds: 15));
+      } on DatabaseListingDisabledException {
+        if (await _serverPicksDatabase(baseUrl) ||
+            await _useRememberedDatabase(baseUrl)) {
+          return;
+        }
+        rethrow;
+      } on FormatException {
+        // Not a JSON answer, e.g. a proxy that blocks `/web/database/*`.
+        if (await _serverPicksDatabase(baseUrl) ||
+            await _useRememberedDatabase(baseUrl)) {
+          return;
+        }
+        rethrow;
+      }
+
+      if (dbList.isEmpty &&
+          (await _serverPicksDatabase(baseUrl) ||
+              await _useRememberedDatabase(baseUrl))) {
+        return;
+      }
 
       if (dbList.isEmpty) {
         errorMessage = 'No databases found on this server.';
@@ -537,11 +576,13 @@ class LoginProvider with ChangeNotifier {
     } on OdooException catch (e) {
       errorMessage = _formatOdooError(e);
       _resetDatabaseState();
-    } on DatabaseListingDisabledException catch (e) {
+    } on DatabaseListingDisabledException {
       // The genuine "listing turned off server-side" case — previously every
       // unclassified failure was reported this way, which sent users hunting
       // for a server setting when the real problem was http vs https.
-      errorMessage = e.message;
+      // Odoo's own words for a hidden list with no database it picks.
+      errorMessage =
+          'The database manager has been disabled by the administrator';
       _resetDatabaseState();
     } on FormatException catch (e) {
       // The raw exception is often the server's own HTML error page, doctype
@@ -595,6 +636,65 @@ class LoginProvider with ChangeNotifier {
     database = null;
     urlCheck = false;
     dropdownItems.clear();
+    serverPicksDatabase = false;
+    databaseSettled = false;
+  }
+
+  /// Switches to [serverPicksDatabase] when the server, whose list is hidden or
+  /// empty, picks its own database. Returns whether it does; a changed address
+  /// is left to the lookup for the new one.
+  Future<bool> _serverPicksDatabase(String baseUrl) async {
+    // Checked over the same strict TLS the sign-in itself uses, so this mode
+    // is only offered where that sign-in can go through.
+    if (!await OdooHttpClient.run(
+      (client) =>
+          OdooServerDatabase.serverPicksDatabase(baseUrl, client: client),
+    )) {
+      return false;
+    }
+    if (_disposed || _normalizeUrl(urlController.text) != baseUrl) return true;
+    _resetDatabaseState();
+    serverPicksDatabase = true;
+    databaseSettled = true;
+    urlCheck = true;
+    errorMessage = null;
+    return true;
+  }
+
+  /// Settles on the database last signed into on [baseUrl]'s server, as a
+  /// browser falls back to the one in its session cookie. Only for a server
+  /// that hides its list and picks no database itself. Returns whether there
+  /// was one; a changed address is left to the lookup for the new one.
+  Future<bool> _useRememberedDatabase(String baseUrl) async {
+    final remembered = await OdooServerDatabase.rememberedDatabase(baseUrl);
+    if (remembered == null) return false;
+    if (_disposed || _normalizeUrl(urlController.text) != baseUrl) return true;
+    _resetDatabaseState();
+    dropdownItems = [remembered];
+    database = remembered;
+    databaseSettled = true;
+    urlCheck = true;
+    errorMessage = null;
+    return true;
+  }
+
+  /// Signs in through Odoo's login form on the database a
+  /// [serverPicksDatabase] server picks, and returns that session with the
+  /// database's name: it is the sign-in itself, not to be repeated by name (see
+  /// [OdooServerDatabase.signInOnServerDatabase] for what it throws).
+  Future<ServerDatabaseSession> signInOnServerDatabase({
+    required String serverUrl,
+    required String login,
+    required String password,
+  }) {
+    return OdooHttpClient.run(
+      (client) => OdooServerDatabase.signInOnServerDatabase(
+        serverUrl: serverUrl,
+        login: login,
+        password: password,
+        client: client,
+      ),
+    );
   }
 
   /// Drops the error shown for the last failed lookup. A screen that mirrors
@@ -643,7 +743,7 @@ class LoginProvider with ChangeNotifier {
     if (!(formKey.currentState?.validate() ?? false)) {
       return LoginResult.invalidCredentials;
     }
-    if (database == null || database!.isEmpty) {
+    if (!serverPicksDatabase && (database == null || database!.isEmpty)) {
       errorMessage = 'Please select a database first.';
       _safeNotifyListeners();
       return LoginResult.invalidCredentials;
@@ -669,11 +769,33 @@ class LoginProvider with ChangeNotifier {
       // put back if the server turns out to be unusable.
       final previous = await OdooSessionManager.getCurrentSession();
 
+      // A server that hides its database list names the database it picks
+      // only to a signed-in user: the login form's session is the sign-in,
+      // and the database is read from it.
+      String? formSessionId;
+      if (serverPicksDatabase && (database == null || database!.isEmpty)) {
+        try {
+          final signedIn = await signInOnServerDatabase(
+            serverUrl: serverUrl,
+            login: userLogin,
+            password: password,
+          );
+          database = signedIn.database;
+          formSessionId = signedIn.sessionId;
+        } on ServerDatabaseTwoFactorRequired {
+          // The two-factor screen signs in through the login form itself,
+          // which needs no database name, and reads the name back after.
+          database ??= '';
+          return LoginResult.twoFactorRequired;
+        }
+      }
+
       final loginSuccess = await OdooSessionManager.loginAndSaveSession(
         serverUrl: serverUrl,
         database: database!,
         userLogin: userLogin,
         password: password,
+        sessionId: formSessionId,
       );
 
       if (loginSuccess == LoginStatus.success) {
@@ -725,6 +847,9 @@ class LoginProvider with ChangeNotifier {
       // handlers below — and the `database` text match in particular.
       errorMessage = DatabaseExpiredException.message;
       return LoginResult.databaseExpired;
+    } on ServerDatabaseSignInException catch (e) {
+      errorMessage = e.message;
+      return LoginResult.invalidCredentials;
     } on SocketException catch (e) {
       if (e.toString().contains('Network is unreachable')) {
         errorMessage =
@@ -869,7 +994,11 @@ class LoginProvider with ChangeNotifier {
         await prefs.setBool('isLoggedIn', true);
       }
 
-      final clientnew = OdooClient(serverUrls, sessionId: odooSession);
+      final clientnew = OdooClient(
+        serverUrls,
+        sessionId: odooSession,
+        httpClient: OdooHttpClient(),
+      );
 
       client = clientnew;
 

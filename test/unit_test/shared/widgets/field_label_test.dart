@@ -25,6 +25,28 @@ void main() {
   Widget label(String text) =>
       FieldLabel(text, bottomGap: AppTheme.labelGap);
 
+  // Wide enough that "Limit registration" stays on one line in the test font,
+  // whose glyphs are much wider than Manrope's.
+  const cardWidth = 360.0;
+
+  // A form card holding [child] (keyed [first]). The forms' cards stack their
+  // header and body in a Column, which leaves each one its own height rather
+  // than the screen's.
+  Widget card(Widget child) => MaterialApp(
+    home: Scaffold(
+      body: Align(
+        alignment: Alignment.topLeft,
+        child: SizedBox(
+          width: cardWidth,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [Container(key: first, child: child)],
+          ),
+        ),
+      ),
+    ),
+  );
+
   testWidgets('a label sits closer to its field than to the one above', (
     tester,
   ) async {
@@ -195,22 +217,7 @@ void main() {
     testWidgets('has the same room above the title as below it', (
       tester,
     ) async {
-      await tester.pumpWidget(
-        MaterialApp(
-          home: Scaffold(
-            body: Align(
-              alignment: Alignment.topLeft,
-              child: SizedBox(
-                width: 300,
-                child: Container(
-                  key: first,
-                  child: formCardHeader('Hi', false),
-                ),
-              ),
-            ),
-          ),
-        ),
-      );
+      await tester.pumpWidget(card(formCardHeader('Hi', false)));
 
       final header = tester.getRect(find.byKey(first));
       final title = tester.getRect(find.text('Hi'));
@@ -220,7 +227,7 @@ void main() {
       expect(rule.top - title.bottom, closeTo(16, 0.01));
       // The rule is the bottom edge of the header, spanning its width.
       expect(header.bottom - rule.bottom, closeTo(0, 0.01));
-      expect(rule.width, 300);
+      expect(rule.width, cardWidth);
     });
   });
 
@@ -237,17 +244,7 @@ void main() {
   });
 
   group('formCardBody', () {
-    Widget body(List<Widget> children) => MaterialApp(
-      home: Scaffold(
-        body: Align(
-          alignment: Alignment.topLeft,
-          child: SizedBox(
-            width: 300,
-            child: Container(key: first, child: formCardBody(children)),
-          ),
-        ),
-      ),
-    );
+    Widget body(List<Widget> children) => card(formCardBody(children));
 
     testWidgets('pads 16 all round, with no extra tail under the content', (
       tester,

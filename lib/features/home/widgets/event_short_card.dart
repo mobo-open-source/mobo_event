@@ -266,6 +266,9 @@ class _EventShortCardState extends State<EventShortCard> {
                       const Spacer(),
 
                       Row(
+                        // The activity icon at the start; the photo and the
+                        // status at the end.
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           GestureDetector(
                             onTap: () {
@@ -291,33 +294,46 @@ class _EventShortCardState extends State<EventShortCard> {
                             ),
                           ),
 
-                          const Spacer(),
+                          Flexible(
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                // As tall as the status badge, so the two share
+                                // a top and a bottom edge.
+                                Container(
+                                  height: _footerHeight,
+                                  width: _footerHeight,
+                                  decoration: const BoxDecoration(
+                                    shape: BoxShape.circle,
+                                  ),
+                                  child: ClipOval(
+                                    child: _memoryImageOrAsset(
+                                      responsibleImage,
+                                      'assets/profile.jpg',
+                                      fit: BoxFit.cover,
+                                    ),
+                                  ),
+                                ),
 
-                          // As tall as the status badge, so the two share a top
-                          // and a bottom edge.
-                          Container(
-                            height: _footerHeight,
-                            width: _footerHeight,
-                            decoration: const BoxDecoration(
-                              shape: BoxShape.circle,
+                                const SizedBox(width: 10),
+
+                                // The status, last in the bottom row, after the
+                                // responsible user's photo. Held to the row's
+                                // height whether or not it carries the ⌄, and
+                                // scaled down rather than overflowing the row
+                                // when a narrow card or a large text size
+                                // leaves it short of room.
+                                Flexible(
+                                  child: FittedBox(
+                                    fit: BoxFit.scaleDown,
+                                    child: SizedBox(
+                                      height: _footerHeight,
+                                      child: _statusMenu(homeProvider, isDark),
+                                    ),
+                                  ),
+                                ),
+                              ],
                             ),
-                            child: ClipOval(
-                              child: _memoryImageOrAsset(
-                                responsibleImage,
-                                'assets/profile.jpg',
-                                fit: BoxFit.cover,
-                              ),
-                            ),
-                          ),
-
-                          const SizedBox(width: 10),
-
-                          // The status, last in the bottom row, after the
-                          // responsible user's photo. Held to the row's height
-                          // whether or not it carries the ⌄.
-                          SizedBox(
-                            height: _footerHeight,
-                            child: _statusMenu(homeProvider, isDark),
                           ),
                         ],
                       ),

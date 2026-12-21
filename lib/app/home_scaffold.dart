@@ -18,6 +18,7 @@ import '../features/profile/providers/profile_provider.dart';
 import '../core/routing/page_transition.dart';
 import '../features/company/providers/company_provider.dart';
 import '../features/company/widgets/company_selector_widget.dart';
+import '../shared/widgets/dialogs/app_update_alert.dart';
 import '../shared/widgets/snackbars/custom_snackbar.dart';
 import '../shared/widgets/odoo_avatar.dart';
 
@@ -30,6 +31,13 @@ class HomeScaffold extends StatefulWidget {
 
 class _HomeScaffoldState extends State<HomeScaffold>
     with WidgetsBindingObserver {
+  /// Bumped when the avatar swaps between loading, photo and placeholder,
+  /// so a quick photo → loading → photo swap (a session ending resets the
+  /// profile) never gives the fading-out and incoming avatar the same key
+  /// ("Duplicate keys found" in the AnimatedSwitcher).
+  int _avatarSwaps = 0;
+  String? _avatarShape;
+
   bool _isStockUser = false;
   bool _isLoadingSession = true;
 
@@ -102,7 +110,12 @@ class _HomeScaffoldState extends State<HomeScaffold>
   @override
   Widget build(BuildContext context) {
     // CompanyProvider is now provided globally in main.dart
-    return Scaffold(body: _buildScreenWithAppBar(Container()));
+    // The update check sits here rather than above the navigator: this screen
+    // is reached only after sign-in and the app lock, so the dialog never
+    // covers either, and the splash's route replacement can't pop it.
+    return AppUpdateAlert(
+      child: Scaffold(body: _buildScreenWithAppBar(Container())),
+    );
   }
 
   Widget _buildScreenWithAppBar(Widget screen) {
@@ -183,13 +196,18 @@ class _HomeScaffoldState extends State<HomeScaffold>
           builder: (context, profileProvider, child) {
             final avatarBase64 = profileProvider.userAvatarBase64;
             final isLoading = profileProvider.isLoading && avatarBase64 == null;
+            final avatarShape = '$isLoading/${avatarBase64 != null}';
+            if (_avatarShape != null && _avatarShape != avatarShape) {
+              _avatarSwaps++;
+            }
+            _avatarShape = avatarShape;
 
             return IconButton(
               icon: AnimatedSwitcher(
                 duration: const Duration(milliseconds: 200),
                 child: isLoading
                     ? SizedBox(
-                        key: const ValueKey('avatar_loading'),
+                        key: ValueKey('avatar_loading_$_avatarSwaps'),
                         width: 32,
                         height: 32,
                         child: Shimmer.fromColors(
@@ -212,7 +230,7 @@ class _HomeScaffoldState extends State<HomeScaffold>
                           // looks the same in both places — including the SVG
                           // avatar Odoo generates for users with no photo.
                           ? OdooAvatar(
-                              key: const ValueKey('avatar_image'),
+                              key: ValueKey('avatar_image_$_avatarSwaps'),
                               imageBase64: avatarBase64,
                               size: 30,
                               iconSize: 18,
@@ -226,7 +244,7 @@ class _HomeScaffoldState extends State<HomeScaffold>
                               borderRadius: BorderRadius.circular(15),
                             )
                           : CircleAvatar(
-                              key: const ValueKey('avatar_placeholder'),
+                              key: ValueKey('avatar_placeholder_$_avatarSwaps'),
                               radius: 16,
                               backgroundColor: isDark
                                   ? Colors.grey[800]

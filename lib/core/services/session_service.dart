@@ -36,6 +36,7 @@ class SessionService extends ChangeNotifier {
       onSessionCleared: () {
         clearSession();
       },
+      onSessionIdRotated: _adoptRotatedSessionId,
     );
 
     _currentSession = await OdooSessionManager.getCurrentSession();
@@ -63,8 +64,17 @@ class SessionService extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Signs out and forgets every saved account.
+  ///
+  /// Every session the device forgets is ended on the server too, the active
+  /// one under the id Odoo last rotated it to: otherwise it stays live in
+  /// Odoo's Devices list with nothing left on the device to use or end it.
+  /// Those calls are fired and not awaited, so a slow or unreachable server
+  /// never holds up the sign-out itself.
   Future<void> logout() async {
     try {
+      final ending = await _sessionsToEnd();
+
       await OdooSessionManager.logout();
 
       await _clearStoredAccountsData();
@@ -72,7 +82,70 @@ class SessionService extends ChangeNotifier {
       await _clearPasswordCaches();
 
       clearSession();
+
+      for (final session in ending) {
+        unawaited(
+          OdooSessionManager.endServerSession(
+            url: session['url']!,
+            database: session['database']!,
+            sessionId: session['sessionId']!,
+          ),
+        );
+      }
     } catch (_) {}
+  }
+
+  /// The active session, under its live id, and every saved account's.
+  Future<List<Map<String, String>>> _sessionsToEnd() async {
+    final ending = <Map<String, String>>[];
+    final active =
+        _currentSession ?? await OdooSessionManager.getCurrentSession();
+    if (active != null) {
+      ending.add({
+        'url': active.serverUrl,
+        'database': active.database,
+        'sessionId': await OdooSessionManager.liveSessionId(),
+      });
+    }
+    for (final account in _storedAccounts) {
+      final isActive =
+          active != null &&
+          account['userId']?.toString() == active.userId.toString() &&
+          account['serverUrl']?.toString() == active.serverUrl &&
+          account['database']?.toString() == active.database;
+      if (isActive) continue;
+      ending.add({
+        'url': account['serverUrl']?.toString() ?? '',
+        'database': account['database']?.toString() ?? '',
+        'sessionId': account['sessionId']?.toString() ?? '',
+      });
+    }
+    return ending;
+  }
+
+  /// Takes on the id Odoo rotated the active session to, in the session held
+  /// here and in its saved account, so a switch back to it or a rollback to it
+  /// resumes a session the server still knows.
+  ///
+  /// Without notifying: the account has not changed.
+  Future<void> _adoptRotatedSessionId(
+    String previousId,
+    String sessionId,
+  ) async {
+    final current = _currentSession;
+    if (current != null && current.sessionId == previousId) {
+      _currentSession = current.copyWith(
+        odooSession: current.odooSession.updateSessionId(sessionId),
+      );
+    }
+    var changed = false;
+    for (final account in _storedAccounts) {
+      if (account['sessionId']?.toString() == previousId) {
+        account['sessionId'] = sessionId;
+        changed = true;
+      }
+    }
+    if (changed) await _saveStoredAccountsWithRetry();
   }
 
   Future<void> _loadStoredAccounts() async {
@@ -326,8 +399,9 @@ class SessionService extends ChangeNotifier {
   /// when the record is too old or incomplete to reconstruct one.
   ///
   /// This is what lets a switch skip re-authentication: the saved session
-  /// cookie is reinstated directly, and only if the server rejects it (see
-  /// [isRestoredSessionLive]) does the caller fall back to a password login.
+  /// cookie is reinstated directly. One the server rejects (see
+  /// [isRestoredSessionLive]) is not replaced by a password login: the account
+  /// has to be signed in to again.
   AppSessionData? buildSessionFromStoredAccount(
     Map<String, dynamic> account,
     String password,
@@ -436,23 +510,24 @@ class SessionService extends ChangeNotifier {
   ///
   /// Must be called only after the session under test has been made active
   /// (via [updateSessionDirectly]), since it always probes the *current*
-  /// session. Calls `client.callKw` directly rather than a helper that
-  /// auto-retries auth failures with a password login — that would silently
-  /// redo the re-authentication this probe exists to avoid.
+  /// session. A session the server ended answers false; it does not sign the
+  /// app out, since the account being switched away from is still good. A
+  /// server that cannot be reached throws, so the switch fails as it is.
   Future<bool> isRestoredSessionLive(int userId) async {
     try {
-      final client = await OdooSessionManager.getClientEnsured();
-      final result = await client.callKw({
-        'model': 'res.users',
-        'method': 'read',
-        'args': [
-          [userId],
-          ['id'],
-        ],
-        'kwargs': {},
-      });
+      final result = await OdooSessionManager.withoutEndingSession(
+        () => OdooSessionManager.safeCallKwWithoutCompany({
+          'model': 'res.users',
+          'method': 'read',
+          'args': [
+            [userId],
+            ['id'],
+          ],
+          'kwargs': {},
+        }),
+      );
       return result is List && result.isNotEmpty;
-    } catch (_) {
+    } on SessionEndedException {
       return false;
     }
   }
@@ -535,6 +610,20 @@ class SessionService extends ChangeNotifier {
     await _saveStoredAccountsWithRetry();
     await _forgetPasswordsOf(removed);
     notifyListeners();
+
+    // Nothing on the device could end its session once it is gone, so it is
+    // ended on the server now rather than left live in Odoo's Devices.
+    final sessionId = removed['sessionId']?.toString() ?? '';
+    if (sessionId.isNotEmpty &&
+        sessionId != await OdooSessionManager.liveSessionId()) {
+      unawaited(
+        OdooSessionManager.endServerSession(
+          url: removed['serverUrl']?.toString() ?? '',
+          database: removed['database']?.toString() ?? '',
+          sessionId: sessionId,
+        ),
+      );
+    }
   }
 
   /// Deletes a removed account's saved password, so removing an account

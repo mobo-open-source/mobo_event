@@ -1,11 +1,18 @@
 import 'dart:async';
 import 'dart:io';
 import 'package:connectivity_plus/connectivity_plus.dart';
+import 'package:flutter/foundation.dart';
 
 /// Centralized connectivity service to check device network status and real internet access.
 class ConnectivityService {
   ConnectivityService._();
-  static final ConnectivityService instance = ConnectivityService._();
+  static ConnectivityService _instance = ConnectivityService._();
+  static ConnectivityService get instance => _instance;
+
+  /// Replaces [instance], so a test does not depend on the machine's network.
+  @visibleForTesting
+  static void setInstanceForTesting(ConnectivityService service) =>
+      _instance = service;
 
   final Connectivity _connectivity = Connectivity();
   final StreamController<bool> _internetController = StreamController<bool>.broadcast();

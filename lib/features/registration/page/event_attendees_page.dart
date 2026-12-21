@@ -200,7 +200,7 @@ class _EventAttendeesPageState extends State<EventAttendeesPage> {
       label: provider.groupByEvent!.label,
       height: null,
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
-      radius: 5,
+      radius: AppRadius.pill,
       fontSize: 14,
     );
   }

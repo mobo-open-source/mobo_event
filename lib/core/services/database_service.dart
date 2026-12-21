@@ -1,6 +1,8 @@
 import 'dart:convert';
 import 'dart:io';
 
+import '../network/device_user_agent.dart';
+
 /// Thrown when the server responds successfully but database listing is
 /// disabled (Odoo returns a JSON-RPC error, or a null result, for
 /// `/web/database/list`) — a common production setting on Odoo Online and
@@ -37,6 +39,7 @@ class DatabaseService {
       ..connectionTimeout = const Duration(seconds: 12)
       ..idleTimeout = const Duration(seconds: 10)
       ..maxConnectionsPerHost = 5
+      ..userAgent = DeviceUserAgent.value
       ..badCertificateCallback =
           (X509Certificate cert, String host, int port) => true;
 

@@ -20,6 +20,7 @@ import '../../../shared/widgets/loaders/loading_widget.dart';
 import '../../home/providers/home_provider.dart';
 import '../../profile/providers/profile_provider.dart';
 import '../providers/login_provider.dart';
+import '../services/odoo_server_database.dart';
 import '../utils/auth_failure.dart';
 import 'login_layout.dart';
 import 'otp_page.dart';
@@ -64,6 +65,10 @@ class CredentialsScreen extends StatefulWidget {
   /// expired database can hand its message back to it by popping with it.
   final bool fromServerSetup;
 
+  /// The server hides its database list and picks its own database, so
+  /// [database] is empty and the name is learnt while signing in.
+  final bool serverPicksDatabase;
+
   const CredentialsScreen({
     super.key,
     required this.url,
@@ -71,6 +76,7 @@ class CredentialsScreen extends StatefulWidget {
     this.isAddingAccount = false,
     this.prefilledUsername,
     this.fromServerSetup = false,
+    this.serverPicksDatabase = false,
   });
 
   @override
@@ -107,6 +113,7 @@ class _CredentialsScreenState extends State<CredentialsScreen> {
     // and surfacing that server's listing errors on this screen.
     _provider.urlController.text = widget.url;
     _provider.setDatabase(widget.database);
+    _provider.serverPicksDatabase = widget.serverPicksDatabase;
     if (widget.prefilledUsername != null &&
         widget.prefilledUsername!.isNotEmpty) {
       _provider.emailController.text = widget.prefilledUsername!;
@@ -381,7 +388,10 @@ class _CredentialsScreenState extends State<CredentialsScreen> {
     final serverUrl = _ensureScheme(
       widget.url.isNotEmpty ? widget.url : (previous?.serverUrl ?? ''),
     );
-    final database = widget.database.isNotEmpty
+    // Learnt while signing in when the server picks its own database.
+    var database = widget.serverPicksDatabase
+        ? ''
+        : widget.database.isNotEmpty
         ? widget.database
         : (previous?.database ?? '');
     final username = provider.emailController.text.trim();
@@ -404,10 +414,25 @@ class _CredentialsScreenState extends State<CredentialsScreen> {
     var handedToTwoFactor = false;
 
     try {
-      if (serverUrl.isEmpty || database.isEmpty) {
+      if (serverUrl.isEmpty ||
+          (database.isEmpty && !widget.serverPicksDatabase)) {
         provider.errorMessage =
             'Server URL or Database is missing. Please go back and try again.';
         return _AddAccountResult.failed;
+      }
+
+      // A server that hides its database list names the database it picks
+      // only to a signed-in user: the login form's session is the sign-in,
+      // and the database is read from it.
+      String? formSessionId;
+      if (widget.serverPicksDatabase) {
+        final signedIn = await provider.signInOnServerDatabase(
+          serverUrl: serverUrl,
+          login: username,
+          password: password,
+        );
+        database = signedIn.database;
+        formSessionId = signedIn.sessionId;
       }
 
       final newSession = await OdooSessionManager.authenticate(
@@ -415,6 +440,7 @@ class _CredentialsScreenState extends State<CredentialsScreen> {
         database: database,
         username: username,
         password: password,
+        sessionId: formSessionId,
       );
 
       if (newSession == null) {
@@ -471,7 +497,15 @@ class _CredentialsScreenState extends State<CredentialsScreen> {
         return _AddAccountResult.databaseExpired;
       }
 
-      if (isTwoFactorError(e)) {
+      // Refused while learning the database, before anything was changed.
+      if (e is ServerDatabaseSignInException) {
+        provider.errorMessage = e.message;
+        return _AddAccountResult.failed;
+      }
+
+      // With the database still unknown (`database` stays empty), the code
+      // screen signs in through the login form, which needs no name.
+      if (e is ServerDatabaseTwoFactorRequired || isTwoFactorError(e)) {
         // `authenticate()` throws this before it ever touches the cached
         // session, so there is nothing to roll back. The button stops
         // loading before the code screen opens; that screen owns the
