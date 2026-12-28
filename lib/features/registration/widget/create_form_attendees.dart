@@ -25,6 +25,7 @@ import '../../../core/theme/app_theme.dart';
 import '../../../shared/widgets/pinned_action_bar.dart';
 import '../../../core/utils/screen_layout.dart';
 
+/// The form for adding or editing an attendee.
 class CreateFormAttendees extends StatefulWidget {
   final bool edit;
   final int byEvent;

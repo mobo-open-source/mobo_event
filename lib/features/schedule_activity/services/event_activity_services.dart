@@ -5,6 +5,7 @@ import '../../../core/services/odoo_session_manager.dart';
 import '../model/activity_type.dart';
 import '../model/user_model.dart';
 
+/// The Odoo calls for reading, scheduling and finishing activities.
 class EventActivityServices {
 
   ///fetch the activities

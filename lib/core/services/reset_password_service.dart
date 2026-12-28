@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 
+/// Requests a password reset email through Odoo's own web form.
 class ResetPasswordService {
   /// What a 404 from Odoo's reset route actually means.
   ///

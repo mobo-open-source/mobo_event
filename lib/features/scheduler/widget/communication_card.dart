@@ -8,6 +8,7 @@ import '../model/event_mail_scheduler.dart';
 import 'mail_schedule_dialog.dart';
 import '../../../core/theme/app_theme.dart';
 
+/// Card for one reminder in the list.
 class MailScheduleCard extends StatelessWidget {
   final EventMailScheduler mail;
   final int eventId;

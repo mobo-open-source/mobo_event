@@ -11,6 +11,7 @@ import '../widget/row_info.dart';
 import 'attendee_dailog_box.dart';
 import '../../../core/theme/app_theme.dart';
 
+/// Card for one attendee in a list.
 class AttendeesCard extends StatefulWidget {
   final int id;
   final AttendeeShortModel attendeeShortModel;

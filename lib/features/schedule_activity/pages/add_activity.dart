@@ -16,6 +16,7 @@ import '../../home/providers/home_provider.dart';
 import '../model/activity_type.dart';
 import '../model/user_model.dart';
 
+/// Dialog for scheduling an activity.
 class AddActivityDialog extends StatefulWidget {
   final int resId;
   final String model;

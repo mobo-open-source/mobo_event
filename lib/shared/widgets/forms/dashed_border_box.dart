@@ -42,6 +42,7 @@ class DashedBorderBox extends StatelessWidget {
   }
 }
 
+/// Paints a dashed rounded rectangle.
 class _DashedRRectPainter extends CustomPainter {
   final Color color;
   final double radius;

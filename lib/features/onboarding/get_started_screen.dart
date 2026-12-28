@@ -10,6 +10,7 @@ import '../../app/app_entry.dart';
 import '../../core/const/app_colors.dart';
 import '../../core/utils/screen_layout.dart';
 
+/// Welcome carousel shown the first time the app is opened.
 class GetStartedScreen extends StatefulWidget {
   const GetStartedScreen({super.key});
 
@@ -21,7 +22,7 @@ class _GetStartedScreenState extends State<GetStartedScreen> {
   /// Get image path based on platform
   String _getImagePath(String baseName) {
     if (Platform.isIOS) {
-      return 'assets/images/ios/0$baseName.jpg';
+      return 'assets/images/ios/0$baseName.png';
     }
     return 'assets/images/android/$baseName.jpg';
   }
@@ -49,6 +50,15 @@ class _GetStartedScreenState extends State<GetStartedScreen> {
   ];
 
   int currentIndex = 0;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // Decode the slides up front so autoplay never shows a blank page.
+    for (final data in onboardingData) {
+      precacheImage(AssetImage(data['image']!), context, onError: (_, _) {});
+    }
+  }
 
   /// Mark get started screen as seen
   Future<void> _markGetStartedSeen() async {

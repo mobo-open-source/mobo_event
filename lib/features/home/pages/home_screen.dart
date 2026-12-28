@@ -21,6 +21,7 @@ import '../../../shared/widgets/errors/universal_error_widget.dart';
 import '../../../shared/widgets/groups/expandable_group_list.dart';
 import '../../../shared/widgets/pagination/pagination_controls.dart';
 
+/// Home tab: the events by stage, as a list or a kanban board.
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 

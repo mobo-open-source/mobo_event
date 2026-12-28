@@ -17,6 +17,7 @@ import '../providers/questions_provider.dart';
 import '../../../shared/widgets/forms/field_label.dart';
 import '../../../shared/widgets/forms/mobo_select_field.dart';
 
+/// Dialog for editing a question.
 class EditQuestion extends StatefulWidget {
   final EventQuestion eventQuestion;
   final int eventId;

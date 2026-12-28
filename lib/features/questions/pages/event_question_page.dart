@@ -21,6 +21,7 @@ import '../widgets/list_add_dialog.dart';
 import '../widgets/question_card.dart';
 import '../widgets/question_detailed_dailog.dart';
 
+/// Lists the questions of an event.
 class EventQuestionPage extends StatefulWidget {
   final int eventId;
 

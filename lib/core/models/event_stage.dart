@@ -1,3 +1,4 @@
+/// A stage of the event pipeline (`event.stage`).
 class EventStage {
   final int id;
   final String name;

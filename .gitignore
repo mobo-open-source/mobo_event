@@ -55,3 +55,6 @@ key.properties
 *.keystore
 *.jks
 *.pem
+
+# Archives
+*.zip

@@ -16,6 +16,7 @@ import '../../home/providers/home_provider.dart';
 import '../../home/services/home_services.dart';
 import 'event_publish_row.dart';
 
+/// Card at the top of the event details with the main facts.
 class EventMainCard extends StatefulWidget {
   final EventDetailedModel event;
   const EventMainCard({super.key, required this.event});

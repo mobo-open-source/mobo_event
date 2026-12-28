@@ -18,6 +18,7 @@ import '../../event/provider/event_detailed_provider.dart';
 import '../../event/widget/field.dart';
 import '../../../core/theme/app_theme.dart';
 
+/// Edits the event's badge size, badge image and ticket instructions.
 class DocumentationScreen extends StatefulWidget {
   const DocumentationScreen({super.key});
 

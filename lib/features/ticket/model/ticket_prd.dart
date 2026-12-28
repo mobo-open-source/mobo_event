@@ -1,3 +1,4 @@
+/// The product a ticket is sold as.
 class TicketPrdModel {
   final int id;
   final String name;

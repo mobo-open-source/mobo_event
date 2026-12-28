@@ -3,6 +3,7 @@ import 'package:hugeicons/hugeicons.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:mobo_event/features/registration/page/scanner_page.dart';
 
+/// Page with the ticket scanner, for one event or for all of them.
 class RegistrationPage extends StatelessWidget {
   final int id;
   const RegistrationPage({super.key,this.id=0 });

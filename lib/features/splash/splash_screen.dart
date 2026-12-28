@@ -10,6 +10,7 @@ import 'package:mobo_event/features/onboarding/get_started_screen.dart';
 /// bars on either side read as part of the picture.
 const Color _splashVideoBackground = Color(0xFFB02254);
 
+/// Launch screen shown while the app decides where to go.
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
 

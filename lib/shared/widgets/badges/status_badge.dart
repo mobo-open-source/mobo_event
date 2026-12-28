@@ -138,6 +138,7 @@ class StatusBadge extends StatelessWidget {
   }
 }
 
+/// How a status badge looks for one status.
 class StatusBadgeStyle {
   final String label;
   final Color color;

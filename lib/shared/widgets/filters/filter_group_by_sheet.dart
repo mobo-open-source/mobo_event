@@ -69,6 +69,7 @@ Future<void> showFilterGroupBySheet<T extends GroupByChoice>(
   );
 }
 
+/// Bottom sheet for choosing the filters and the grouping of a list.
 class _FilterGroupBySheet<T extends GroupByChoice> extends StatefulWidget {
   final String title;
   final List<T> groupByOptions;

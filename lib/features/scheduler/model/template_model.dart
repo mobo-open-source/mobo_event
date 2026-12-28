@@ -1,3 +1,4 @@
+/// An email or SMS template a reminder can use.
 class TemplateModel {
   final int id;
   final String name;

@@ -1,3 +1,4 @@
+/// The id and name of an Odoo record offered in a picker.
 class FetchModel {
   final int id;
   final String? name;

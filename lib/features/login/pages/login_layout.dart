@@ -7,6 +7,7 @@ import 'dart:math' as math;
 import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/screen_layout.dart';
 
+/// Shared background, header and form area of the sign-in screens.
 class LoginLayout extends StatelessWidget {
   final String title;
   final String subtitle;
@@ -995,6 +996,7 @@ class _LoginUrlTextFieldState extends State<LoginUrlTextField> {
   }
 }
 
+/// Main button of the sign-in screens, with a loading state.
 class LoginButton extends StatelessWidget {
   final String text;
   final VoidCallback? onPressed;

@@ -8,6 +8,7 @@ import '../../../core/services/event_access_rights.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../shared/widgets/section_list_state.dart';
 
+/// Card for one ticket in the list.
 class TicketCard extends StatelessWidget {
   final EventTicket ticket;
   final int eventId;

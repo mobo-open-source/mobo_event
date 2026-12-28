@@ -432,6 +432,7 @@ class AppRadius {
   static const double sheetTall = 28;
 }
 
+/// Shared spacing values.
 class AppSpacing {
   const AppSpacing._();
 

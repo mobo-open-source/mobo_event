@@ -1,3 +1,4 @@
+/// An activity type, such as a call or a meeting.
 class ActivityTypeModel {
   final int id;
   final String name;

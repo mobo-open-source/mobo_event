@@ -4,6 +4,7 @@ import 'package:mobo_event/core/utils/odoo_binary.dart';
 import 'package:mobo_event/features/home/model/event_short.dart';
 import 'package:mobo_event/features/home/model/user_short_model.dart';
 
+/// The Odoo calls behind the home screen: stages and events.
 class HomeServices {
   /// getting all stages
   Future gettingStage() async {

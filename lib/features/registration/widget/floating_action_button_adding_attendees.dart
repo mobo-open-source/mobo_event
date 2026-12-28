@@ -18,6 +18,7 @@ Widget floatingActionButtonAddingAttendees(BuildContext context, int? eventId) {
   return _AddAttendeeButton(eventId: eventId);
 }
 
+/// Floating button that opens the options for adding an attendee.
 class _AddAttendeeButton extends StatefulWidget {
   final int? eventId;
 

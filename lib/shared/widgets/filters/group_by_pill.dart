@@ -41,7 +41,7 @@ class GroupByPill extends StatelessWidget {
       // already gives the Row a tight height to centre itself in.
       decoration: BoxDecoration(
         color: isDark ? Colors.white : Colors.black,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(radius),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,

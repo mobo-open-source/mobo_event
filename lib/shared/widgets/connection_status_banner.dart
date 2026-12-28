@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../core/services/connectivity_service.dart';
 
+/// Banner shown while the device or the server is offline.
 class ConnectionStatusBanner extends StatefulWidget implements PreferredSizeWidget {
   const ConnectionStatusBanner({super.key});
 

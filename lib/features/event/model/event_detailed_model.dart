@@ -305,6 +305,7 @@ class EventDetailedModel {
     );
   }
 }
+/// Display texts for the dates and seats of an event.
 extension EventDetailedModelFormat on EventDetailedModel {
   String get monthShort => DateFormat('MMM').format(start);
   String get day => DateFormat('dd').format(start);

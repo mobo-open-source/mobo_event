@@ -3,6 +3,7 @@ import 'package:hugeicons/hugeicons.dart';
 import 'package:mobo_event/core/const/app_colors.dart';
 import '../../../core/theme/app_theme.dart';
 
+/// White card with the app's standard padding and shadow.
 class CardWidget extends StatelessWidget {
   final Widget child;
 

@@ -114,6 +114,9 @@ void main() {
     await tester.tap(find.text('Taken'));
     await tester.pumpAndSettle();
     await goToGroupBy(tester);
+    // Status sits below the fold, under the pinned Clear All / Apply footer.
+    await tester.ensureVisible(find.text('Status'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Status'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Apply'));

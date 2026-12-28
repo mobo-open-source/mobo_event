@@ -18,6 +18,7 @@ import '../core/utils/database_expiry.dart';
 
 import 'home_scaffold.dart';
 
+/// Opens the home screen or the sign-in screen, depending on the session.
 class AppEntry extends StatefulWidget {
   final bool skipBiometric;
 
@@ -57,13 +58,17 @@ class _AppEntryState extends State<AppEntry> {
 
       if (sessionValid) {
         try {
-          final client = await OdooSessionManager.getClientEnsured();
-
-          final sessionInfo = await client.callRPC(
+          // Through the session check: a session the server ended while the
+          // app was closed signs out to the server screen with the reason.
+          // A server that never answers one of these must not keep the app on
+          // the loader: it opens as usual (see the last catch).
+          const limit = Duration(seconds: 20);
+          final sessionInfo = await OdooSessionManager.safeCallRPC(
             '/web/session/get_session_info',
             'call',
             {},
-          );
+          ).timeout(limit);
+          final client = await OdooSessionManager.getClientEnsured();
 
           // First thing once the session proves valid, ahead of the module
           // and access checks, and read from the answer just received rather
@@ -85,27 +90,37 @@ class _AppEntryState extends State<AppEntry> {
             };
           }
 
-          eventInstalled = await isEventModuleInstalled(client);
+          eventInstalled = await isEventModuleInstalled(client).timeout(limit);
 
           // A session saved before the sign-in flows checked Event access
           // (or one whose Event role has since been taken away) meets the
           // same refusal a fresh sign-in would.
-          if (eventInstalled) eventAccess = await hasEventAccess(client);
+          if (eventInstalled) {
+            eventAccess = await hasEventAccess(client).timeout(limit);
+          }
 
           if (eventInstalled && eventAccess) {
             final sessionService = SessionService.instance;
             final currentSession = await OdooSessionManager.getCurrentSession();
 
             if (currentSession != null) {
-              await sessionService.storeAccount(
-                currentSession,
-                currentSession.password,
-                markAsCurrent: true,
-              );
+              await sessionService
+                  .storeAccount(
+                    currentSession,
+                    currentSession.password,
+                    markAsCurrent: true,
+                  )
+                  .timeout(limit);
             }
           }
-        } catch (_) {
+        } on SessionEndedException {
+          // Already signed out, by the session-ended handler.
           forceServerSetup = true;
+        } catch (_) {
+          // A server that failed to answer says nothing about the session,
+          // the module or the access: the app opens as usual.
+          eventInstalled = true;
+          eventAccess = true;
         }
       }
     }

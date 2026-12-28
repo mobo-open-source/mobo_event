@@ -17,6 +17,7 @@ import '../../event/provider/event_detailed_provider.dart';
 import '../../event/widget/field.dart';
 import '../helper/ticket_validator.dart';
 
+/// Dialog for adding a ticket to an event.
 class CreateTicketDialog extends StatefulWidget {
   final int eventId;
   final bool creation;

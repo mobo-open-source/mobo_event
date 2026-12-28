@@ -18,6 +18,7 @@ import '../model/activity_type.dart';
 import '../model/activities_model.dart';
 import '../model/user_model.dart';
 
+/// Dialog for editing an activity.
 class EditActivityDialog extends StatefulWidget {
   final ActivitiesModel activiy;
 

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:hugeicons/hugeicons.dart';
 import '../../../core/theme/app_theme.dart';
 
+/// Icon of an activity type, coloured by the activity's state.
 class ActivityIcon extends StatelessWidget {
   final String? activityType;
   final String? activityState;

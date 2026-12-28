@@ -3,12 +3,14 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import '../../../core/theme/app_theme.dart';
 
+/// One entry of an [OverlayDropdownField].
 class OverlayDropdownOption<T> {
   final T value;
   final String label;
   const OverlayDropdownOption({required this.value, required this.label});
 }
 
+/// Dropdown field that opens its options in an overlay.
 class OverlayDropdownField<T> extends StatefulWidget {
   final T? value;
   final String labelText;

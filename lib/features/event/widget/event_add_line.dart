@@ -9,6 +9,7 @@ import 'package:mobo_event/features/questions/pages/event_question_page.dart';
 import 'package:mobo_event/features/scheduler/page/mail_scheduler_screen.dart';
 import 'package:mobo_event/shared/widgets/widget_card/card_widget.dart';
 
+/// Tabbed card with the tickets, reminders, questions and notes.
 class EventAddLine extends StatefulWidget {
   final int eventId;
 

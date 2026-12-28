@@ -21,6 +21,7 @@ import '../../../shared/widgets/loaders/loading_widget.dart';
 import '../../home/providers/home_provider.dart';
 import '../../profile/providers/profile_provider.dart';
 import '../providers/login_provider.dart';
+import '../services/odoo_server_database.dart';
 import '../services/totp_http_login_service.dart';
 import 'login_layout.dart';
 import '../widgets/totp_webview_fallback.dart';
@@ -547,7 +548,14 @@ class _TotpPageState extends State<TotpPage> {
     // to the password).
     await OdooSessionManager.setLastServerInfo(
       serverUrl: widget.serverUrl,
-      database: widget.database,
+      // Empty when the server picks its own database; the session names it.
+      database: widget.database.isNotEmpty
+          ? widget.database
+          : newSession.database,
+    );
+    await OdooServerDatabase.rememberDatabase(
+      widget.serverUrl,
+      newSession.database,
     );
     await SessionService.instance.storeAccount(
       newSession,

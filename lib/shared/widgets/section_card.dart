@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../core/theme/app_theme.dart';
 
+/// Card with a titled header above its content.
 class SectionCard extends StatelessWidget {
   final String title;
   final List<List<dynamic>> icon;

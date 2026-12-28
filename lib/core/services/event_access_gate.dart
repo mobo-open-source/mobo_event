@@ -19,6 +19,7 @@ enum AccessDenial {
   noEventAccess,
 }
 
+/// The title and message to show for an [AccessDenial].
 extension AccessDenialText on AccessDenial {
   String get title => switch (this) {
     AccessDenial.portalUser => 'Access Denied — Portal User',
@@ -217,8 +218,19 @@ Future<bool?> _probeReadAccess(EventAccessCall callKw, String model) async {
     });
     return true;
   } catch (e) {
-    return isAccessErrorText(e.toString()) ? false : null;
+    return _isAccessRefusal(e) ? false : null;
   }
+}
+
+/// Whether [e] is Odoo refusing access. Read from its exception class when it
+/// names one: the traceback of another fault, or a proxy's page, can hold the
+/// same words.
+bool _isAccessRefusal(Object e) {
+  if (e is FormatException) return false;
+  final error = e is OdooException ? e.error : null;
+  final data = error is Map ? error['data'] : null;
+  if (data is Map) return '${data['name']}'.endsWith('AccessError');
+  return isAccessErrorText(e.toString());
 }
 
 /// Whether [text] (an RPC error, stringified) is the server refusing access

@@ -18,6 +18,7 @@ import '../widget/attendees_empty_state.dart';
 import '../widget/floating_action_button_adding_attendees.dart';
 import '../widget/search_filter.dart';
 
+/// Attendees tab: every attendee, with filters and grouping.
 class AttendeesPage extends StatefulWidget {
   const AttendeesPage({super.key});
   @override

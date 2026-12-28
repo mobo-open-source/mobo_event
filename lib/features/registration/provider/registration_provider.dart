@@ -7,6 +7,7 @@ import 'package:mobo_event/features/registration/model/event_reg_full.dart';
 import 'package:mobo_event/features/registration/model/event_registration.dart';
 import 'package:mobo_event/features/registration/services/registration_services.dart';
 
+/// Loads the attendees and handles scanning, adding and editing them.
 class RegistrationProvider extends ChangeNotifier {
   final RegistrationServices services;
 
