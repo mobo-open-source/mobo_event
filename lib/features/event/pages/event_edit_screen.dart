@@ -9,6 +9,7 @@ import '../../../shared/widgets/back_dialog/show_back_dialog.dart';
 import '../provider/event_detailed_provider.dart';
 import '../widget/event_form.dart' show EventFormState;
 
+/// Screen for editing an event.
 class EventEditScreen extends StatefulWidget {
   const EventEditScreen({super.key});
 

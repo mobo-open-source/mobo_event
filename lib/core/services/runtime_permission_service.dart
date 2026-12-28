@@ -3,6 +3,7 @@ import 'package:permission_handler/permission_handler.dart';
 
 import '../../shared/widgets/dialogs/common_dialog.dart';
 
+/// Asks for microphone and camera access, and explains a refusal.
 class RuntimePermissionService {
   static Future<bool> requestMicrophonePermission(
     BuildContext context, {

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:shimmer/shimmer.dart';
 import '../../../core/theme/app_theme.dart';
 
+/// The list layouts that [ListShimmer] can imitate.
 enum ShimmerType {
   standard,
   simple,
@@ -12,6 +13,7 @@ enum ShimmerType {
   form,
 }
 
+/// Builds shimmer placeholders for lists that are loading.
 class ListShimmer {
   /// Build standard list item shimmer (for customers, contacts, etc.)
   static Widget buildListItemShimmer(BuildContext context) {

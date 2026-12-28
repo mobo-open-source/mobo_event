@@ -14,6 +14,7 @@ import '../services/home_services.dart';
 /// or all stages side by side (Kanban view, drag-to-change-stage).
 enum HomeViewMode { list, kanban }
 
+/// Loads, filters and moves the events shown on the home screen.
 class HomeProvider extends ChangeNotifier {
   final HomeServices services;
 

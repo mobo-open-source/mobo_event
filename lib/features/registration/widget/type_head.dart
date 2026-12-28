@@ -4,6 +4,7 @@ import 'package:flutter_typeahead/flutter_typeahead.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../shared/widgets/forms/mobo_dropdown_option_tile.dart';
 
+/// Text field that suggests matching records while typing.
 class AppTypeAhead<T> extends StatefulWidget {
   final TextEditingController controller;
   final T? selectedValue;

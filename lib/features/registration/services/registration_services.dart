@@ -15,6 +15,7 @@ import '../../../core/services/odoo_session_manager.dart';
 import '../../../core/utils/odoo_compat.dart';
 import '../../event/model/fetch_model.dart';
 
+/// The Odoo calls for attendees and their answers.
 class RegistrationServices {
   /// Add attendee by qr
   Future addAttendeesByQr(String qrCode) async {
@@ -430,6 +431,7 @@ class RegistrationServices {
                 headers: {
                   'Cookie': 'session_id=$sessionId',
                   'User-Agent': DeviceUserAgent.value,
+                  ...OdooSessionManager.skipSessionRotationHeader,
                 },
               )
               .timeout(timeout);

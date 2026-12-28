@@ -8,6 +8,7 @@ import '../../../shared/helper/helper_method.dart';
 import '../model/event_question.dart';
 import '../services/question_service.dart';
 
+/// Loads an event's questions, and the reusable ones it doesn't have yet.
 class QuestionsProvider extends ChangeNotifier {
   final QuestionService services;
   QuestionsProvider({required this.services});

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../core/theme/app_theme.dart';
 
+/// Text form field in the app's style.
 class CustomTextField extends StatelessWidget {
   final TextEditingController controller;
   final String labelText;

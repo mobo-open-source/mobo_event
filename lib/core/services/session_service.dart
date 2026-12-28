@@ -10,6 +10,7 @@ import '../utils/odoo_version.dart';
 import 'odoo_session_manager.dart';
 import 'secure_storage_service.dart';
 
+/// Holds the current session and the list of saved accounts.
 class SessionService extends ChangeNotifier {
   static final SessionService instance = SessionService._internal();
   factory SessionService() => instance;
@@ -186,7 +187,12 @@ class SessionService extends ChangeNotifier {
     );
 
     if (!currentExists) {
-      await storeAccount(_currentSession!, '');
+      // A server that never answers must not hold up the start of the app. The
+      // account is still stored if the answer comes later.
+      await storeAccount(
+        _currentSession!,
+        '',
+      ).timeout(const Duration(seconds: 15), onTimeout: () {});
     }
   }
 
@@ -263,6 +269,17 @@ class SessionService extends ChangeNotifier {
           }
         }
       } catch (_) {}
+
+      // The call above may have had Odoo rotate the session id.
+      final live = await OdooSessionManager.getCurrentSession();
+      if (live != null &&
+          live.userId == session.userId &&
+          live.serverUrl == session.serverUrl &&
+          live.database == session.database) {
+        session = session.copyWith(
+          odooSession: session.odooSession.updateSessionId(live.sessionId),
+        );
+      }
 
       // Create account data (WITHOUT password - stored securely)
       final accountData = {
@@ -505,31 +522,17 @@ class SessionService extends ChangeNotifier {
     }
   }
 
-  /// Cheap RPC probe confirming a restored session cookie is still accepted by
-  /// the server, without doing a password login.
+  /// Whether the server still accepts [session]'s saved cookie, asked without
+  /// doing a password login or making [session] the active one.
   ///
-  /// Must be called only after the session under test has been made active
-  /// (via [updateSessionDirectly]), since it always probes the *current*
-  /// session. A session the server ended answers false; it does not sign the
-  /// app out, since the account being switched away from is still good. A
-  /// server that cannot be reached throws, so the switch fails as it is.
-  Future<bool> isRestoredSessionLive(int userId) async {
-    try {
-      final result = await OdooSessionManager.withoutEndingSession(
-        () => OdooSessionManager.safeCallKwWithoutCompany({
-          'model': 'res.users',
-          'method': 'read',
-          'args': [
-            [userId],
-            ['id'],
-          ],
-          'kwargs': {},
-        }),
-      );
-      return result is List && result.isNotEmpty;
-    } on SessionEndedException {
-      return false;
-    }
+  /// A session the server ended answers false. A server that can't tell
+  /// throws, so the switch fails as it is.
+  Future<bool> isRestoredSessionLive(AppSessionData session) async {
+    final info = await OdooSessionManager.sessionInfoOf(
+      serverUrl: session.serverUrl,
+      sessionId: session.sessionId,
+    );
+    return info != null && info['uid'] == session.userId;
   }
 
   Future<void> _storePasswordWithMultiplePatterns(

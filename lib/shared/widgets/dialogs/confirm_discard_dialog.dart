@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'common_dialog.dart';
 
+/// Asks before unsaved changes are thrown away.
 class ConfirmDiscardDialog extends StatelessWidget {
   final String title;
   final String message;

@@ -3,6 +3,7 @@ import 'package:mobo_event/features/scheduler/model/template_model.dart';
 
 import '../model/event_mail_scheduler.dart';
 
+/// The Odoo calls for event reminders and their templates.
 class MailSchedulerServices {
 
   ///fetch the details from odoo

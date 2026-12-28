@@ -15,6 +15,7 @@ import '../provider/mail_scheduler_provider.dart';
 import '../widget/communication_card.dart';
 import '../widget/mail_schedule_dialog.dart';
 
+/// Lists the reminders of an event.
 class MailScheduler extends StatefulWidget {
   final int eventId;
   const MailScheduler({super.key, required this.eventId});

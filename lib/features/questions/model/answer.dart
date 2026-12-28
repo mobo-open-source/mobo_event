@@ -1,3 +1,4 @@
+/// One possible answer to an event question.
 class EventAnswer {
   final int id;
   final String name;

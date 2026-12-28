@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:hugeicons/hugeicons.dart';
 
+/// Row with an icon and a value.
 class RowInfo extends StatelessWidget {
   final List<List<dynamic>> icon;
 

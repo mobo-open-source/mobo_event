@@ -26,6 +26,7 @@ import 'package:timezone/standalone.dart' as tz;
 import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/screen_layout.dart';
 
+/// Manages the time slots of an event with several slots.
 class CalendarScreen extends StatefulWidget {
   final int eventId;
   final DateTime? fromDate;

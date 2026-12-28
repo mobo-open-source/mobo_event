@@ -89,6 +89,7 @@ Future<void> main() async {
   );
 }
 
+/// Root widget: sets up the theme, the providers and the first screen.
 class MyApp extends StatefulWidget {
   const MyApp({super.key});
 

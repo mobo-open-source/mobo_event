@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../model/event_mail_scheduler.dart';
 import '../services/mail_scheduler_services.dart';
 
+/// Loads and removes the reminders of an event.
 class MailSchedulerProvider extends ChangeNotifier {
   final MailSchedulerServices services;
 

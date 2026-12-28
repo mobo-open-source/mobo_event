@@ -13,6 +13,7 @@ import '../providers/questions_provider.dart';
 import '../../../shared/widgets/forms/field_label.dart';
 import '../../../shared/widgets/forms/mobo_select_field.dart';
 
+/// Dialog for writing a new question.
 class CreateQuestion extends StatefulWidget {
   final int eventId;
   final List<int> previousIds;

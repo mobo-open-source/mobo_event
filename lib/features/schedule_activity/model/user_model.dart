@@ -1,3 +1,4 @@
+/// A user an activity can be assigned to.
 class UserModel {
   final int id;
   final String name;

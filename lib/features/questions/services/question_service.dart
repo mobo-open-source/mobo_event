@@ -4,6 +4,7 @@ import '../../../core/utils/odoo_compat.dart';
 import '../model/answer.dart';
 import '../model/event_question.dart';
 
+/// The Odoo calls for reading, adding, editing and removing questions.
 class QuestionService {
   /// Fetch questions with answers
   Future<List<EventQuestion>> fetchQuestionsWithAnswers(int eventId) async {

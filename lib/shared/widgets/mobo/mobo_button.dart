@@ -16,6 +16,7 @@ enum MoboButtonVariant {
   outlined,
 }
 
+/// Filled or outlined button in the app's style.
 class MoboButton extends StatelessWidget {
   const MoboButton({
     super.key,

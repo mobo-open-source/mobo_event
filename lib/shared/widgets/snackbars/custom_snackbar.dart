@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/screen_layout.dart';
 
+/// The kinds of snackbar, each with its own colours and icon.
 enum SnackbarType { info, success, warning, error }
 
+/// Shows the app's success, error, info and warning messages.
 class CustomSnackbar {
   /// Widest a snackbar gets on a wide (landscape) window.
   static const double _maxWidth = 560;
@@ -181,6 +183,7 @@ class CustomSnackbar {
   }
 }
 
+/// Layout of a snackbar: icon, title, message and close button.
 class _SnackBarContent extends StatelessWidget {
   final String title;
   final String message;
@@ -268,6 +271,7 @@ class _SnackBarContent extends StatelessWidget {
   }
 }
 
+/// Icon and colours of one [SnackbarType].
 class _SnackbarColors {
   final IconData icon;
   final Color iconColor;

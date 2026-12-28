@@ -19,6 +19,7 @@ import '../services/ticket_services.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/screen_layout.dart';
 
+/// Dialog for editing a ticket.
 class EditTicketDialog extends StatefulWidget {
   final EventTicket ticket;
   final int eventId;

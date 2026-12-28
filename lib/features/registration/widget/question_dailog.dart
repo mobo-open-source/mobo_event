@@ -15,6 +15,7 @@ import '../../event/model/fetch_model.dart';
 import '../../event/widget/field.dart';
 import '../../questions/model/event_question.dart';
 
+/// Dialog for answering one of the event's questions.
 class QuestionDialog extends StatefulWidget {
   final int eventId;
   const QuestionDialog({super.key, required this.eventId});

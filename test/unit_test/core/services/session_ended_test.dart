@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:mobo_event/core/models/appsession.dart';
+import 'package:mobo_event/core/services/connectivity_service.dart';
 import 'package:mobo_event/core/services/odoo_session_manager.dart';
 import 'package:mobo_event/core/services/session_service.dart';
 import 'package:odoo_rpc/odoo_rpc.dart';
@@ -104,6 +105,22 @@ void main() {
       });
     });
 
+    test('a 404 page while Odoo has no database keeps the session', () {
+      return online(() async {
+        await login();
+        server.callKw = _Answer.notFoundPage;
+        server.sessionInfo = _Answer.notFoundPage;
+        server.healthy = false;
+
+        await expectLater(
+          readUser(),
+          throwsA(isA<ServerUnreachableException>()),
+        );
+        expect(endedCalls, 0);
+        expect(await OdooSessionManager.getCurrentSession(), isNotNull);
+      });
+    });
+
     test(
       "Odoo's JSON 404 once db_name moved the server is an ended session",
       () {
@@ -168,7 +185,16 @@ void main() {
         server.callKw = _Answer.sessionExpired;
         server.sessionInfo = _Answer.sessionExpired;
 
-        expect(await SessionService.instance.isRestoredSessionLive(2), isFalse);
+        final saved = AppSessionData(
+          odooSession: _session('other-sid', 'other'),
+          password: 'secret',
+          serverUrl: url,
+          database: 'other',
+        );
+        expect(
+          await SessionService.instance.isRestoredSessionLive(saved),
+          isFalse,
+        );
         expect(endedCalls, 0);
         expect(server.paths, isNot(contains('/web/session/authenticate')));
       });
@@ -365,6 +391,9 @@ class _Server {
   _Answer callKw = _Answer.ok;
   _Answer sessionInfo = _Answer.ok;
 
+  /// Whether Odoo can reach its database, as its health page tells.
+  bool healthy = true;
+
   /// `Set-Cookie` header to attach to `call_kw` answers.
   String? setCookie;
 
@@ -379,6 +408,12 @@ class _Server {
     if (path == '/web/session/destroy') {
       destroyed.add(request.headers['Cookie']);
       return _json({'result': null});
+    }
+    if (path == '/web/health') {
+      return http.Response(
+        jsonEncode({'status': healthy ? 'pass' : 'fail'}),
+        healthy ? 200 : 500,
+      );
     }
     if (path == '/web/session/get_session_info') {
       return _answer(sessionInfo, {'uid': 2, 'db': 'demo'});

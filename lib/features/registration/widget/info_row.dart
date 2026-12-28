@@ -3,6 +3,7 @@ import 'package:hugeicons/hugeicons.dart';
 
 import '../../../core/theme/app_theme.dart';
 
+/// Row with an icon, a label and a value.
 class InfoRow extends StatelessWidget {
   final List<List<dynamic>> icon;
   final String label;

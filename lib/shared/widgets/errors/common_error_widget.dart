@@ -330,8 +330,10 @@ class CommonErrorWidget extends StatelessWidget {
   }
 }
 
+/// The kinds of failure [_ErrorConfig] has a look for.
 enum ErrorType { moduleNotInstalled, network, server, noData, general }
 
+/// Colours, icon and hint used for one [ErrorType].
 class _ErrorConfig {
   final Color primaryColor;
   final Color backgroundColor;

@@ -3,6 +3,7 @@ import 'app_exceptions.dart';
 import 'dart:io';
 import 'dart:async';
 
+/// Turns low-level errors into an [AppException] with a readable message.
 class ErrorMapper {
   static AppException toAppException(Object error, [StackTrace? stack]) {
     if (error is NoInternetException) {

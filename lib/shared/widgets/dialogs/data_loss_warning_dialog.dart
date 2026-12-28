@@ -5,6 +5,7 @@ import '../../../core/utils/screen_layout.dart';
 import '../mobo/mobo_button.dart';
 import 'pinned_footer_layout.dart';
 
+/// Warns that continuing will lose unsaved data.
 class DataLossWarningDialog extends StatelessWidget {
   final String title;
   final String message;

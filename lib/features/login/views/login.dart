@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import '../providers/login_provider.dart';
 import '../pages/server_setup_screen.dart';
 
+/// Entry point of the sign-in flow.
 class LoginPage extends StatelessWidget {
   const LoginPage({super.key});
 

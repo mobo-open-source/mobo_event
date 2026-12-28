@@ -22,6 +22,7 @@ import '../shared/widgets/dialogs/app_update_alert.dart';
 import '../shared/widgets/snackbars/custom_snackbar.dart';
 import '../shared/widgets/odoo_avatar.dart';
 
+/// Main screen of the app, with its bottom navigation bar.
 class HomeScaffold extends StatefulWidget {
   const HomeScaffold({super.key});
 

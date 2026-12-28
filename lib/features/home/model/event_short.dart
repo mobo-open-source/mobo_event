@@ -2,6 +2,7 @@ import 'dart:typed_data';
 import 'package:intl/intl.dart';
 import 'package:mobo_event/core/utils/odoo_binary.dart';
 
+/// The event fields that the home screen's cards need.
 class EventShort {
   final int id;
   final String name;
@@ -209,6 +210,7 @@ class EventShort {
   }
 }
 
+/// Display texts for the dates and seats of an [EventShort].
 extension EventShortFormat on EventShort {
   String get monthShort => DateFormat('MMMM').format(start);
   String get day => DateFormat('dd').format(start);

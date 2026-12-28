@@ -1,5 +1,6 @@
 import 'package:intl/intl.dart';
 
+/// A scheduled activity (`mail.activity`) of an event.
 class ActivitiesModel {
   final int id;
   final String? name;

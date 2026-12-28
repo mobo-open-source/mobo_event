@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:hugeicons/hugeicons.dart';
 import '../../../shared/widgets/toggles/mobo_toggle.dart';
 
+/// Settings row with an on/off switch.
 class SwitchTile extends StatelessWidget {
   final String title;
   final String subtitle;

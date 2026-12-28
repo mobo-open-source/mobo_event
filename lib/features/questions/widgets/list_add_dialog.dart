@@ -13,6 +13,7 @@ import '../../../shared/widgets/shimmer_card/shimmer_card.dart';
 import '../../../shared/widgets/snackbars/custom_snackbar.dart';
 import '../providers/questions_provider.dart';
 
+/// Dialog for adding reusable questions to an event.
 class ListAddDialog extends StatefulWidget {
   final List<int> ids;
   final int eventId;

@@ -9,6 +9,7 @@ import 'package:mobo_event/features/ticket/model/event_ticket_model.dart';
 import '../../../core/services/odoo_session_manager.dart';
 import '../../ticket/model/event_ticket_model.dart';
 
+/// The Odoo calls behind the event details, forms, tickets and slots.
 class EventDetailedServices {
   /// Fetch event details. [fields] limits the read to those columns; null
   /// reads them all (see [EventDetailedModel.readFields]).

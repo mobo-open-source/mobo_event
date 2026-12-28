@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../core/services/offline_error_handler.dart';
 
+/// Tells the user when the connection drops or returns.
 class ConnectivityListenerWidget extends StatefulWidget {
   final Widget child;
 

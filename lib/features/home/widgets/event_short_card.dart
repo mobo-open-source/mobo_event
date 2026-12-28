@@ -17,6 +17,7 @@ import '../../event/pages/event_details_screen.dart';
 import '../providers/home_provider.dart';
 import '../../../core/theme/app_theme.dart';
 
+/// Card for one event in the list.
 class EventShortCard extends StatefulWidget {
   final EventShort eventShortDetails;
 

@@ -1,4 +1,5 @@
 
+/// An `event.registration` record as the attendee form edits it.
 class EventRegistration {
   final int? id;
   final bool active;
@@ -101,6 +102,7 @@ class EventRegistration {
   }
 }
 
+/// An answer that belongs to an [EventRegistration].
 class RegistrationAnswer {
   final int id;
   final int eventId;
@@ -129,6 +131,7 @@ class RegistrationAnswer {
     );
   }
 }
+/// The id and name of a linked Odoo record.
 class OdooRef {
   final int id;
   final String displayName;

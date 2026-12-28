@@ -15,6 +15,7 @@ class EventResponse {
   };
 }
 
+/// The default values Odoo proposes for a new event.
 class EventValue {
 
   final DateTime dateBegin;
@@ -87,6 +88,7 @@ class EventValue {
   };
 }
 
+/// The stage of an event.
 class Stage {
   final int id;
   final String displayName;
@@ -106,6 +108,7 @@ class Stage {
   };
 }
 
+/// The company an event belongs to.
 class Company {
   final int id;
   final String displayName;
@@ -125,6 +128,7 @@ class Company {
   };
 }
 
+/// The user responsible for an event.
 class User {
   final int id;
   final String displayName;
@@ -144,6 +148,7 @@ class User {
   };
 }
 
+/// The place where an event is held.
 class Address {
   final int id;
   final String displayName;

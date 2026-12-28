@@ -603,6 +603,7 @@ enum TotpHandshakeOutcome {
   credentialsRejected,
 }
 
+/// Result of opening the two-factor page, before a code is entered.
 class TotpHandshake {
   const TotpHandshake._(this.outcome, {this.sessionId, this.message});
 
@@ -629,6 +630,7 @@ enum TotpSubmitOutcome {
   handshakeExpired,
 }
 
+/// Result of submitting a two-factor code.
 class TotpSubmission {
   const TotpSubmission._(this.outcome, {this.sessionId, this.message});
 
@@ -650,6 +652,7 @@ class TotpSubmission {
   final String? message;
 }
 
+/// The parts of an HTTP response that the two-factor flow reads.
 class _RawResponse {
   const _RawResponse({
     required this.statusCode,

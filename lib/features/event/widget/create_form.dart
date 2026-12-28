@@ -37,6 +37,7 @@ import '../../../core/theme/app_theme.dart';
 import '../../../shared/widgets/pinned_action_bar.dart';
 import '../../../core/utils/screen_layout.dart';
 
+/// The form for a new event.
 class CreateForm extends StatefulWidget {
   const CreateForm({super.key});
 

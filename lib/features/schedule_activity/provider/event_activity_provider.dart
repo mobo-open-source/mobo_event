@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:mobo_event/features/schedule_activity/model/activities_model.dart';
 import 'package:mobo_event/features/schedule_activity/services/event_activity_services.dart';
 
+/// Loads the activities of an event.
 class EventActivityProvider extends ChangeNotifier {
   final EventActivityServices services;
   EventActivityProvider({required this.services});

@@ -3,6 +3,7 @@ import 'package:mobo_event/features/ticket/model/ticket_prd.dart';
 import '../../../core/services/odoo_session_manager.dart';
 import '../../../core/utils/odoo_compat.dart';
 
+/// The Odoo calls for tickets and their products.
 class TicketServices {
 
   /// Fetch ticket products for an event

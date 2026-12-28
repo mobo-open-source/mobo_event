@@ -11,6 +11,7 @@ import '../../app/app_entry.dart';
 import '../routing/page_transition.dart';
 import '../utils/screen_layout.dart';
 
+/// Asks for confirmation, then signs the user out and clears their data.
 class LogoutViewModel extends ChangeNotifier {
   Future<void> confirmLogout(BuildContext context) async {
     final confirmed = await CommonDialog.confirm(

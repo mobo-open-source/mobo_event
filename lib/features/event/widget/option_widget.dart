@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+/// Selectable pill in a tab row.
 class OptionWidget extends StatelessWidget {
   final String title;
   final bool isActive;

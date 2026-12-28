@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/utils/screen_layout.dart';
 
+/// Field that opens a searchable list of timezones.
 class SearchableTimezoneDropdown extends StatefulWidget {
   final List<String> timezones;
   final String? value;
@@ -95,6 +96,7 @@ class _SearchableTimezoneDropdownState
   }
 }
 
+/// Bottom sheet that searches the timezones.
 class _TimezoneSearchSheet extends StatefulWidget {
   final List<String> timezones;
   final String? selected;

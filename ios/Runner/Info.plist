@@ -45,6 +45,8 @@
 	<string>Mobo Event uses Face ID to unlock the app and sign you in securely.</string>
 	<key>NSLocalNetworkUsageDescription</key>
 	<string>Mobo Event needs local network access to connect to an Odoo server running on your network.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>This app uses your location only to tag photos you take with the photo picker.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Mobo Event uses the microphone for voice search so you can speak instead of typing.</string>
 	<key>NSPhotoLibraryUsageDescription</key>

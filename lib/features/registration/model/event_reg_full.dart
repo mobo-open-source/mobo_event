@@ -1,3 +1,4 @@
+/// A complete `event.registration` record with its answers.
 class RegistrationFullModel {
   final int id;
   final bool active;
@@ -152,6 +153,7 @@ class RegistrationFullModel {
     return null;
   }
 }
+/// The id and name of a linked Odoo record.
 class SimpleRef {
   final int id;
   final String displayName;
@@ -168,6 +170,7 @@ class SimpleRef {
     );
   }
 }
+/// An attendee's saved answer to one question.
 class RegistrationAnswer {
   final int id;
   final SimpleRef? question;

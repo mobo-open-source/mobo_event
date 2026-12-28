@@ -55,6 +55,7 @@ enum _AddAccountResult {
   dismissed,
 }
 
+/// Sign-in step two: the username and password for the chosen database.
 class CredentialsScreen extends StatefulWidget {
   final String url;
   final String database;

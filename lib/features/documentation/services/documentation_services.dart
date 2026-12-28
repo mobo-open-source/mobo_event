@@ -1,5 +1,6 @@
 import '../../../core/services/odoo_session_manager.dart';
 
+/// Saves the documentation fields of an `event.event` record.
 class DocumentationServices {
   /// Build payload for updating document information
   static Map<String, dynamic> buildUpdatePayload({

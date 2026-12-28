@@ -1,6 +1,7 @@
 
 import 'package:intl/intl.dart';
 
+/// A ticket type of an event (`event.event.ticket`).
 class EventTicket {
   final int? id;
   final String? displayName;
@@ -148,6 +149,7 @@ class EventTicket {
   }
 }
 
+/// Display texts for a ticket's sale dates.
 extension DateFormate on EventTicket {
   String get startSales =>
       startSaleDatetime != null

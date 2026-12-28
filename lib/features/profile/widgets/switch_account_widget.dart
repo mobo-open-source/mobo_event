@@ -42,6 +42,7 @@ enum _SwitchOutcome {
   failed,
 }
 
+/// How an account switch ended, with a message when it failed.
 typedef _SwitchResult = ({_SwitchOutcome outcome, String? message});
 
 /// Account switcher in the Profile screen's quick-actions card: the other
@@ -226,12 +227,13 @@ class SwitchAccountWidget extends StatelessWidget {
     String password,
     SessionService sessionService,
   ) async {
-    final previousSession = sessionService.currentSession;
+    // Set right before another account is made active, so it holds the id
+    // Odoo last rotated the session to. Nothing to put back until then.
+    AppSessionData? previousSession;
 
     Future<void> rollback() async {
-      if (previousSession != null) {
-        await OdooSessionManager.updateSession(previousSession);
-      }
+      final previous = previousSession;
+      if (previous != null) await OdooSessionManager.updateSession(previous);
     }
 
     try {
@@ -246,8 +248,9 @@ class SwitchAccountWidget extends StatelessWidget {
         password,
       );
       if (restored != null) {
-        await sessionService.updateSessionDirectly(restored);
-        if (await sessionService.isRestoredSessionLive(restored.userId)) {
+        if (await sessionService.isRestoredSessionLive(restored)) {
+          previousSession = sessionService.currentSession;
+          await sessionService.updateSessionDirectly(restored);
           // A reinstated cookie never goes through `authenticate()`, so it
           // needs its own expiry check. The catch below puts the previous
           // account back before this surfaces.
@@ -261,11 +264,11 @@ class SwitchAccountWidget extends StatelessWidget {
           // Devices → Log out, a password change, a new `db_name`). It is not
           // replaced by a quiet password login, since the user may have ended
           // it on purpose: the account has to be signed in to again.
-          await rollback();
           return (outcome: _SwitchOutcome.needsSignIn, message: null);
         }
       }
 
+      previousSession ??= sessionService.currentSession;
       newSession ??= await OdooSessionManager.authenticate(
         serverUrl: account['serverUrl']?.toString() ?? '',
         database: account['database']?.toString() ?? '',
@@ -290,6 +293,8 @@ class SwitchAccountWidget extends StatelessWidget {
         return (outcome: _SwitchOutcome.noEventAccess, message: null);
       }
 
+      // The calls above may have had Odoo rotate the session id.
+      newSession = await OdooSessionManager.getCurrentSession() ?? newSession;
       final switched = newSession.copyWith(
         selectedCompanyId: newSession.companyId,
       );
@@ -424,6 +429,7 @@ String _displayNameOf(Map<String, dynamic> account) {
   return 'Unknown User';
 }
 
+/// Shown when no other account is saved.
 class _EmptyAccounts extends StatelessWidget {
   const _EmptyAccounts();
 
@@ -474,6 +480,7 @@ class _EmptyAccounts extends StatelessWidget {
   }
 }
 
+/// One saved account, to switch to or remove.
 class _AccountTile extends StatefulWidget {
   const _AccountTile({
     super.key,
@@ -642,6 +649,7 @@ class _AccountTileState extends State<_AccountTile> {
   }
 }
 
+/// The photo of a saved account, or its initials.
 class _AccountAvatar extends StatelessWidget {
   const _AccountAvatar({required this.account});
 
@@ -703,6 +711,7 @@ class _AccountAvatar extends StatelessWidget {
   }
 }
 
+/// The initials of an account that has no photo.
 class _Initials extends StatelessWidget {
   const _Initials({required this.account, required this.isDark});
 
@@ -733,6 +742,7 @@ class _Initials extends StatelessWidget {
   }
 }
 
+/// Button that starts signing in with another account.
 class _AddAccountButton extends StatelessWidget {
   const _AddAccountButton({required this.current});
 
