@@ -287,6 +287,7 @@ class CompanySelectorWidget extends StatelessWidget {
   }
 }
 
+/// Content of the company menu: the companies to pick and the active one.
 class _CompanyDropdownContent extends StatefulWidget {
   final CompanyProvider provider;
   final VoidCallback? onCompanyChanged;

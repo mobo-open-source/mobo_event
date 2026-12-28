@@ -4,6 +4,7 @@ import '../model/event_question.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../shared/widgets/section_list_state.dart';
 
+/// Card for one question in the list.
 class QuestionCard extends StatelessWidget {
   final EventQuestion question;
   final VoidCallback? onTap;

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+/// One stage tab above the event list.
 class StatusTab extends StatelessWidget {
   final String title;
   final bool isActive;

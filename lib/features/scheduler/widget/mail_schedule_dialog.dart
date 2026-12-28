@@ -16,6 +16,7 @@ import '../../../shared/widgets/forms/mobo_select_field.dart';
 import '../../../shared/widgets/mobo/mobo_button.dart';
 import '../../event/widget/field.dart';
 
+/// Dialog for adding or editing a reminder.
 class MailScheduleDialog extends StatefulWidget {
   final int eventId;
   final EventMailScheduler? scheduler;

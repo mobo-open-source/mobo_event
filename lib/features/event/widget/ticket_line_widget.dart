@@ -14,6 +14,7 @@ import '../../../shared/widgets/dialogs/common_dialog.dart';
 import '../../../shared/widgets/section_list_state.dart';
 import '../../../shared/widgets/loading/loading_widget.dart';
 
+/// The ticket list of an event, with the button to add one.
 class TicketLineWidget extends StatelessWidget {
   final int eventId;
   final bool dummyTicket;

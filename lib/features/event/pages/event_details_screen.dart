@@ -66,6 +66,7 @@ const List<List<dynamic>> _teamIconNoPlus = [
   ],
 ];
 
+/// Shows one event with its tickets, questions, reminders and slots.
 class EventDetailsScreen extends StatefulWidget {
   final int id;
 

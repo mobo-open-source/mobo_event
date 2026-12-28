@@ -3,6 +3,7 @@ import 'package:hugeicons/hugeicons.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/utils/screen_layout.dart';
 
+/// Full-page message for a lost connection, with a retry button.
 class ConnectionStatusWidget extends StatelessWidget {
   final bool serverUnreachable;
   final VoidCallback? onRetry;

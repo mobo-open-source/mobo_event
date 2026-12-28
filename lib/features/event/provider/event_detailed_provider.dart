@@ -6,6 +6,7 @@ import '../model/event_detailed_model.dart';
 import '../../ticket/model/event_ticket_model.dart';
 import '../services/event_detailed_services.dart';
 
+/// State of the event that is open, being created or being edited.
 class EventDetailedProvider extends ChangeNotifier {
   final EventDetailedServices services;
   EventDetailedProvider({required this.services});

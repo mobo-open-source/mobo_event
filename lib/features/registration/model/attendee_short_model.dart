@@ -1,3 +1,4 @@
+/// The attendee fields that the attendee lists need.
 class AttendeeShortModel {
   final int id;
   final String name;

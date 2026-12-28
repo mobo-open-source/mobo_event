@@ -8,16 +8,19 @@ abstract class AppException implements Exception {
   String toString() => '$runtimeType: $message';
 }
 
+/// The request couldn't reach the server.
 class NetworkException extends AppException {
   NetworkException(String message, {String? code, Object? cause})
       : super(message, code: code, cause: cause);
 }
 
+/// The server answered with an error.
 class ServerException extends AppException {
   ServerException(String message, {String? code, Object? cause})
       : super(message, code: code, cause: cause);
 }
 
+/// The session or the credentials were rejected.
 class AuthException extends AppException {
   AuthException(String message, {String? code, Object? cause})
       : super(message, code: code, cause: cause);
@@ -45,11 +48,13 @@ class PortalUserException extends AuthException {
       'Please log in with an internal user account.';
 }
 
+/// The server refused the submitted values.
 class ValidationException extends AppException {
   ValidationException(String message, {String? code, Object? cause})
       : super(message, code: code, cause: cause);
 }
 
+/// Any failure that fits none of the other types.
 class UnknownException extends AppException {
   UnknownException(String message, {String? code, Object? cause})
       : super(message, code: code, cause: cause);

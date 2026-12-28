@@ -1,6 +1,7 @@
 import 'dart:typed_data';
 import 'package:flutter/material.dart';
 
+/// Shows one image full screen.
 class FullImageScreen extends StatelessWidget {
   final Uint8List imageBytes;
   final String title;

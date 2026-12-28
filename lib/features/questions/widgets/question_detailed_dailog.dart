@@ -10,6 +10,7 @@ import '../../home/providers/home_provider.dart';
 import '../../../shared/widgets/forms/field_label.dart';
 import '../model/event_question.dart';
 
+/// Shows a question with its answers and options.
 class QuestionDetailedDialog extends StatelessWidget {
   final EventQuestion question;
   final int eventId;

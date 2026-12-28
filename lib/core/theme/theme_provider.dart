@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+/// Holds the light/dark theme choice and saves it on the device.
 class ThemeProvider extends ChangeNotifier {
   bool _isDarkMode = false;
 

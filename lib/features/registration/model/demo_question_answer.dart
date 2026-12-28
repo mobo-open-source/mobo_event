@@ -1,3 +1,4 @@
+/// An answer entered in the attendee form, before it is saved.
 class DemoQuestionAnswer {
   final int? id;
   final int questionId;

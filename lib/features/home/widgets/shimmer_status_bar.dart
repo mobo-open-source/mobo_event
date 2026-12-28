@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:shimmer/shimmer.dart';
 
+/// Placeholder shown while the stage tabs load.
 class StatusTabShimmer extends StatelessWidget {
   const StatusTabShimmer({super.key});
 

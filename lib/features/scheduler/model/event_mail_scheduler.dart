@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import '../../../core/theme/app_theme.dart';
 
+/// An automatic email or SMS reminder of an event (`event.mail`).
 class EventMailScheduler {
   final int id;
   final String? displayName;
@@ -136,6 +137,7 @@ class EventMailScheduler {
     );
   }
 }
+/// Display texts for an [EventMailScheduler].
 extension EventMailSchedulerUI on EventMailScheduler {
 
   /// Extract model from template_ref

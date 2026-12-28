@@ -40,16 +40,21 @@ android {
         create("release") {
             keyAlias = keystoreProperties.getProperty("keyAlias")
             keyPassword = keystoreProperties.getProperty("keyPassword")
-            storeFile = keystoreProperties.getProperty("storeFile")?.let { file(it) }
+            // Relative to android/, next to key.properties — not to android/app/, which
+            // is where a bare `file(...)` here would look.
+            storeFile = keystoreProperties.getProperty("storeFile")?.let { rootProject.file(it) }
             storePassword = keystoreProperties.getProperty("storePassword")
         }
     }
 
     buildTypes {
         release {
-            // TODO: switch back to signingConfigs.getByName("release") once android/key.properties
-            // and a real release keystore are in place — debug signing is a temporary stand-in.
-            signingConfig = signingConfigs.getByName("debug")
+            // Signed with the upload key from android/key.properties (alias "upload"
+            // in mobo-event.jks), which is the certificate Play Console expects.
+            // It was debug-signed before, so every bundle was rejected as signed with
+            // the wrong key. Without key.properties a release build now fails on the
+            // missing signing config instead of quietly falling back to the debug key.
+            signingConfig = signingConfigs.getByName("release")
         }
     }
 }

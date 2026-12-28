@@ -11,6 +11,7 @@ import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/screen_layout.dart';
 import 'login_layout.dart';
 
+/// Asks for the email address to send a password reset to.
 class ResetPasswordScreen extends StatefulWidget {
   final String? url;
   final String? database;

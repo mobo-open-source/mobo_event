@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../../core/theme/app_theme.dart';
 
+/// Checkbox in the app's style.
 class MoboCheckbox extends StatefulWidget {
   final bool value;
   final ValueChanged<bool>? onChanged;

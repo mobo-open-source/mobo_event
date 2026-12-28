@@ -4,6 +4,7 @@ import 'package:lottie/lottie.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/utils/screen_layout.dart';
 
+/// Message shown in place of a list that has nothing in it.
 class EmptyState extends StatelessWidget {
   final String title;
   final String? subtitle;

@@ -1,5 +1,6 @@
 import 'dart:typed_data';
 
+/// A user's id, name and photo.
 class UserShortModel {
   final int? userId;
   final Uint8List? image;

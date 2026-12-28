@@ -16,7 +16,12 @@ Future<bool> isEventModuleInstalled(OdooClient client) async {
       'args': [
         [
           ['name', '=', 'event'],
-          ['state', '=', 'installed'],
+          // An administrator may be upgrading it right now.
+          [
+            'state',
+            'in',
+            ['installed', 'to upgrade'],
+          ],
         ],
       ],
       'kwargs': {},

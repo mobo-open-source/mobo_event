@@ -9,6 +9,7 @@ import '../../../shared/widgets/shimmer_card/shimmer_card.dart';
 import '../provider/registration_provider.dart';
 import '../widget/create_form_attendees.dart';
 
+/// Screen for editing an attendee.
 class EditAttendee extends StatefulWidget {
   final int attendeeId;
   const EditAttendee({super.key, required this.attendeeId});

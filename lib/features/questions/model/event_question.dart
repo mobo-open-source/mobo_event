@@ -1,5 +1,6 @@
 import 'package:mobo_event/features/questions/model/answer.dart';
 
+/// A question asked when registering for an event.
 class EventQuestion {
   final int id;
   final String displayName;

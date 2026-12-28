@@ -1,3 +1,4 @@
+/// A scanned attendee, with their ticket and answers.
 class AttendeeModel {
   final int id;
   final String name;

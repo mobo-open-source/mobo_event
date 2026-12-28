@@ -622,6 +622,7 @@ class _ColumnContent extends StatelessWidget {
   }
 }
 
+/// Card for one event on the kanban board.
 class _KanbanEventCard extends StatelessWidget {
   final EventShort event;
 

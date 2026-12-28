@@ -5,6 +5,7 @@ import '../../../core/const/app_colors.dart';
 import '../../../shared/widgets/back_dialog/show_back_dialog.dart';
 import '../widget/create_form_attendees.dart';
 
+/// Screen for registering an attendee.
 class AddAttendees extends StatefulWidget {
   final int eventId;
   const AddAttendees({super.key, required this.eventId});

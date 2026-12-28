@@ -9,6 +9,7 @@ import '../../../core/routing/page_transition.dart';
 import '../../../core/utils/screen_layout.dart';
 import 'login_layout.dart';
 
+/// Sign-in step one: the server address and the database.
 class ServerSetupScreen extends StatefulWidget {
   final bool isAddingAccount;
 
@@ -113,9 +114,11 @@ class _ServerSetupScreenState extends State<ServerSetupScreen>
 
   /// Handle database field animation when databases are fetched
   void _handleDatabaseFetch(LoginProvider provider) {
-    if (provider.urlCheck && provider.dropdownItems.isNotEmpty) {
+    if (!provider.databaseSettled &&
+        provider.urlCheck &&
+        provider.dropdownItems.isNotEmpty) {
       _databaseFadeController.forward();
-    } else if (!provider.urlCheck || provider.dropdownItems.isEmpty) {
+    } else {
       _databaseFadeController.reverse();
     }
   }
@@ -129,9 +132,10 @@ class _ServerSetupScreenState extends State<ServerSetupScreen>
         context,
         CredentialsScreen(
           url: provider.getFullUrl(),
-          database: provider.database!,
+          database: provider.serverPicksDatabase ? '' : provider.database!,
           isAddingAccount: widget.isAddingAccount,
           fromServerSetup: true,
+          serverPicksDatabase: provider.serverPicksDatabase,
         ),
       ),
     );
@@ -142,8 +146,8 @@ class _ServerSetupScreenState extends State<ServerSetupScreen>
   /// Check if user can proceed to credentials
   bool _canProceedToCredentials(LoginProvider provider) {
     return provider.urlController.text.trim().isNotEmpty &&
-        provider.database != null &&
-        provider.database!.isNotEmpty &&
+        (provider.serverPicksDatabase ||
+            (provider.database != null && provider.database!.isNotEmpty)) &&
         !provider.isLoadingDatabases &&
         provider.urlCheck;
   }
@@ -163,7 +167,9 @@ class _ServerSetupScreenState extends State<ServerSetupScreen>
               widget.initialDatabase!.isNotEmpty) {
             provider.setDatabase(widget.initialDatabase);
             if (provider.isValidUrl(provider.urlController.text)) {
-              Future.microtask(() => provider.fetchDatabaseList());
+              Future.microtask(
+                () => provider.fetchDatabaseListFor(widget.initialDatabase),
+              );
             }
           }
         }
@@ -214,6 +220,7 @@ class _ServerSetupScreenState extends State<ServerSetupScreen>
                           !(provider.urlCheck &&
                               provider.dropdownItems.isNotEmpty),
                       onSuggestionSelected: (String selection) {
+                        provider.clearSettledDatabase();
                         provider.setUrlFromFullUrl(selection);
 
                         // Immediately seed this URL into history so it persists for future launches
@@ -231,8 +238,7 @@ class _ServerSetupScreenState extends State<ServerSetupScreen>
 
                         if (domain.trim().isNotEmpty) {
                           _urlDebounce?.cancel();
-                          if (!provider.isLoadingDatabases &&
-                              provider.isValidUrl(domain)) {
+                          if (provider.isValidUrl(domain)) {
                             setState(() {
                               dbHasError = false;
                               inlineError = null;
@@ -253,6 +259,7 @@ class _ServerSetupScreenState extends State<ServerSetupScreen>
                         isLoading: provider.isLoadingDatabases,
                         onProtocolAutoDetected: () {
                           provider.clearError();
+                          provider.clearSettledDatabase();
                           setState(() {
                             _awaitingSuggestionSelection = false;
                             inlineError = null;
@@ -309,12 +316,14 @@ class _ServerSetupScreenState extends State<ServerSetupScreen>
                             _urlDebounce?.cancel();
                             provider.resetDatabaseList();
                           } else {
+                            provider.clearSettledDatabase();
                             _scheduleDatabaseFetch(provider);
                           }
                         },
                         onProtocolChanged: (protocol) {
                           if (_notice != null) setState(() => _notice = null);
                           provider.setProtocol(protocol);
+                          provider.clearSettledDatabase();
 
                           final trimmed = provider.urlController.text.trim();
                           if (trimmed.isNotEmpty &&
@@ -411,6 +420,7 @@ class _ServerSetupScreenState extends State<ServerSetupScreen>
   }
 }
 
+/// Text field that suggests previously used values while typing.
 class _CustomAutocompleteField extends StatefulWidget {
   final TextEditingController controller;
   final List<String> suggestions;

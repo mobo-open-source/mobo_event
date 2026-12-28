@@ -13,6 +13,7 @@ import 'add_activity.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/screen_layout.dart';
 
+/// Lists the activities of an event.
 class ActivityOverlayScreen extends StatefulWidget {
   final EventShort eventShortDetails;
   const ActivityOverlayScreen({super.key, required this.eventShortDetails});

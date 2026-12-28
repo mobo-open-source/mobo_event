@@ -16,7 +16,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
-version: 1.0.1+2
+version: 1.0.2+4
 
 environment:
   sdk: ">=3.9.0 <4.0.0"
@@ -74,6 +74,9 @@ dependencies:
   flutter_rating_bar: ^4.0.1
   rename: ^3.1.0
   drag_and_drop_lists: ^0.4.2
+  upgrader: ^13.8.0
+  package_info_plus: ^9.0.1
+  device_info_plus: ^12.4.0
 
 
 
@@ -92,6 +95,7 @@ dev_dependencies:
   # package. See that file for information about deactivating specific lint
   # rules and activating additional ones.
   flutter_lints: ^6.0.0
+  version: ^3.0.2
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
@@ -153,4 +157,7 @@ flutter_icons:
   image_path_ios: "assets/launcher_icons/event-app-icon-ios.png"
   remove_alpha_ios: true
   adaptive_icon_background: "#ffffff"
-  adaptive_icon_foreground: "assets/images/event-app-icon.png"
+  # The adaptive foreground is drawn at 108dp but only the central 72dp circle
+  # shows, so it gets its own copy with the glyph at 72% of the full icon's
+  # size — on the full-size one the calendar filled the launcher's circle.
+  adaptive_icon_foreground: "assets/launcher_icons/event-app-icon-adaptive.png"

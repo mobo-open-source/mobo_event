@@ -16,6 +16,7 @@ import '../helper/registration_helper.dart';
 import '../provider/registration_provider.dart';
 import 'info_row.dart';
 
+/// Shows a scanned attendee's ticket and lets staff confirm it.
 class AttendeeDailogBox extends StatelessWidget {
   final AttendeeModel attendeeModel;
 

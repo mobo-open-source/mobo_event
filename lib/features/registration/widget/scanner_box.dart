@@ -12,6 +12,7 @@ import '../../../core/theme/app_theme.dart';
 import '../../../shared/widgets/loading/loading_widget.dart';
 import '../../../shared/widgets/snackbars/custom_snackbar.dart';
 
+/// Camera preview that reads ticket codes.
 class ScannerBox extends StatefulWidget {
   final int? id;
   final VoidCallback? onCameraReady;

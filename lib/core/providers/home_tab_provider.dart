@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+/// Holds the selected tab of the bottom navigation bar.
 class HomeTabProvider extends ChangeNotifier {
   int _currentIndex = 0;
 

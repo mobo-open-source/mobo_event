@@ -36,6 +36,7 @@ import '../../../core/theme/app_theme.dart';
 import '../../../shared/widgets/pinned_action_bar.dart';
 import '../../../core/utils/screen_layout.dart';
 
+/// The form for editing an existing event.
 class EventForm extends StatefulWidget {
   const EventForm({super.key});
 

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:shimmer/shimmer.dart';
 
+/// Card-sized shimmer placeholder.
 class FullCardShimmer extends StatelessWidget {
   final double height;
   final double radius;

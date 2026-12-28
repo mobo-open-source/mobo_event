@@ -19,6 +19,7 @@ import '../widget/attendees_empty_state.dart';
 import '../widget/attendees_search_event.dart';
 import '../widget/floating_action_button_adding_attendees.dart';
 
+/// The attendees of one event.
 class EventAttendeesPage extends StatefulWidget {
   final int eventId;
 
@@ -200,7 +201,7 @@ class _EventAttendeesPageState extends State<EventAttendeesPage> {
       label: provider.groupByEvent!.label,
       height: null,
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
-      radius: 5,
+      radius: AppRadius.pill,
       fontSize: 14,
     );
   }

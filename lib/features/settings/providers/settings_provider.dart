@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../../core/services/odoo_session_manager.dart';
 
+/// Holds the app settings and the language, currency and timezone lists.
 class SettingsProvider extends ChangeNotifier {
   bool _isLoading = false;
   String? _error;
@@ -503,6 +504,9 @@ class SettingsProvider extends ChangeNotifier {
         'selected_language',
         'selected_currency',
         'selected_timezone',
+        // The database last signed into per server: it outlives a cache
+        // clear, as it outlives logout.
+        'odoo_server_database_remembered',
       ];
       final allKeys = prefs.getKeys();
 

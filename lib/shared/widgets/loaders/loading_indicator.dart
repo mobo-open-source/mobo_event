@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'loading_widget.dart';
 
+/// Loading animation with an optional message.
 class LoadingIndicator extends StatelessWidget {
   final String? message;
   final Color? color;
@@ -45,6 +46,7 @@ class LoadingIndicator extends StatelessWidget {
   }
 }
 
+/// Compact loading animation for buttons and list rows.
 class SmallLoadingIndicator extends StatelessWidget {
   final Color? color;
 

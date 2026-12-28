@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:hugeicons/hugeicons.dart';
 import '../../../core/theme/app_theme.dart';
 
+/// Shows one image full screen.
 class FullImageScreen extends StatefulWidget {
   final Uint8List imageBytes;
   final String? title;

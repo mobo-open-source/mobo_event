@@ -8,6 +8,7 @@ import '../provider/event_detailed_provider.dart';
 import '../widget/create_form.dart';
 import '../widget/event_form.dart';
 
+/// Screen for creating an event.
 class EventAddScreen extends StatefulWidget {
   const EventAddScreen({super.key});
 

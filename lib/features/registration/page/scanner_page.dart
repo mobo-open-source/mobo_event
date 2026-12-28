@@ -5,6 +5,7 @@ import 'package:mobo_event/features/registration/page/attendees_page.dart';
 import 'package:mobo_event/features/registration/page/event_attendees_page.dart';
 import '../widget/scanner_box.dart';
 
+/// Full-screen scanner that checks attendees in by their ticket code.
 class ScannerUI extends StatefulWidget {
   final int id;
   const ScannerUI({super.key, required this.id});
